@@ -1,0 +1,45 @@
+﻿@page
+@model LeaveManagementPortal.Pages.Employees.AddDesignationModel
+@{
+    ViewData["Title"] = "Add Designation";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white p-3">
+                    <h5 class="card-title mb-0"><i class="bi bi-person-badge me-2"></i>Create New Designation</h5>
+                </div>
+    
+                <div class="card-body p-4">
+                    <form method="post">
+                        <div asp-validation-summary="All" class="text-danger mb-3 fw-bold"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Designation.Name" class="form-control" placeholder="e.g. Senior Manager" />
+                            <label asp-for="Designation.Name">Designation Title</label>
+                            <span asp-validation-for="Designation.Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <textarea asp-for="Designation.Description" class="form-control" style="height: 100px" placeholder="Roles..."></textarea>
+                            <label asp-for="Designation.Description">Job Description</label>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4 fw-bold">
+                                <i class="bi bi-check-lg"></i> Create Designation
+                            </button>
+                            <a asp-page="/Employees/DesignationList" class="btn btn-outline-secondary px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

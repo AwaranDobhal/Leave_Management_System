@@ -1,0 +1,15 @@
+E:\Visual Studio\C# Programming\Data Layer\bin\Debug\net10.0\Data Layer.deps.json
+E:\Visual Studio\C# Programming\Data Layer\bin\Debug\net10.0\Data Layer.dll
+E:\Visual Studio\C# Programming\Data Layer\bin\Debug\net10.0\Data Layer.pdb
+E:\Visual Studio\C# Programming\Data Layer\bin\Debug\net10.0\Core Layer.dll
+E:\Visual Studio\C# Programming\Data Layer\bin\Debug\net10.0\Core Layer.pdb
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.csproj.AssemblyReference.cache
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.GeneratedMSBuildEditorConfig.editorconfig
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.AssemblyInfoInputs.cache
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.AssemblyInfo.cs
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.csproj.CoreCompileInputs.cache
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.csproj.Up2Date
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.dll
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\refint\Data Layer.dll
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.pdb
+E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\ref\Data Layer.dll

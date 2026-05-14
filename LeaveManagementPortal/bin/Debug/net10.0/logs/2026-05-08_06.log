@@ -1,0 +1,4 @@
+13 |2026-05-08 11:33:50.9433 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Calling leave category list on get method
+13 |2026-05-08 11:33:51.0375 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 2 leave category(s).
+13 |2026-05-08 11:33:51.0375 |DEBUG |Service Layer |Service_Layer.LeaveService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=2
+13 |2026-05-08 11:33:51.0375 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Leave category list page On Get method executed

@@ -1,0 +1,4 @@
+10 |2026-05-07 23:58:02.5151 |DEBUG |LeaveManagementPortal |ASP.NET_Development.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+10 |2026-05-07 23:58:02.5483 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 6 department(s) from the database.
+10 |2026-05-07 23:58:02.5483 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=6
+10 |2026-05-07 23:58:02.5483 |DEBUG |LeaveManagementPortal |ASP.NET_Development.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed

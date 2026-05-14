@@ -1,0 +1,39 @@
+﻿@page
+@model LeaveManagementPortal.Pages.Tutorials.ValidationsModel
+@{
+}
+
+<form method="post">
+
+    <div class="form-group">
+        <label for="exampleInputName">Name</label>
+        <input type="text" class="form-control" name="Name" placeholder="Enter Name" asp-for="Name">
+         <span asp-validation-for="Name"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="exampleInputEmail">Email</label>
+        <input type="text" class="form-control" name="Email" placeholder="Enter Email" asp-for="Email">
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="exampleInputPhone">Phone</label>
+        <input type="text" class="form-control" name="Phone" placeholder="Enter Phone" asp-for="Phone">
+        <span asp-validation-for="Phone"></span>
+    </div>
+
+    <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input" id="exampleCheck1">
+        <label class="form-check-label" for="exampleCheck1">Check me out</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+</form>
+
+@section scripts
+{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}

@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+@using Microsoft.AspNetCore.Http
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Leave Management</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LeaveManagementPortal.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary border-bottom box-shadow mb-4 py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-page="/Index">
+                    <i class="bi bi-buildings"></i> LMS Portal
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-area="" asp-page="/Index">Dashboard</a>
+                        </li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-gear"></i> Administration
+                            </a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" asp-page="/Employees/EmployeeList">Employee List</a></li>
+                                <li><a class="dropdown-item" asp-page="/Employees/AddEmployee">Add New Employee</a></li>
+
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li><a class="dropdown-item" asp-page="/Employees/DepartmentList">Department List</a></li>
+                                <li><a class="dropdown-item" asp-page="/Employees/AddDepartment">Add New Department</a></li>
+                                
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li><a class="dropdown-item" asp-page="/Employees/DesignationList">Designation List</a></li>
+                                <li><a class="dropdown-item" asp-page="/Employees/AddDesignation">Add New Designation</a></li> 
+                                
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li><a class="dropdown-item" asp-page="/Employees/LeaveCategoryList">Leave Categories</a></li>
+                                <li><a class="dropdown-item" asp-page="/Employees/AddLeaveCategory">Add Leave Category</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="requestsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-file-earmark-text"></i> My Requests
+                            </a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="requestsDropdown">
+                                <li><a class="dropdown-item" asp-page="/Employees/ApplyLeave">Apply for Leave</a></li>
+                                <li><a class="dropdown-item" asp-page="/Employees/AppliedLeaveList">My Leave History</a></li>
+
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li><a class="dropdown-item" asp-page="/Employees/ApplyWfh">Apply for WFH</a></li>
+                                <li><a class="dropdown-item" asp-page="/Employees/AppliedWfhList">My WFH History</a></li>
+
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li><a class="dropdown-item" asp-page="/Employees/ApplyOnDuty">Apply for OnDuty</a></li>
+                                <li><a class="dropdown-item" asp-page="/Employees/AppliedOnDutyList">My OnDuty History</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        @{
+                            var currentEmployee = Context.Session.GetString("Current Employee");
+                        }
+
+                        @if (!string.IsNullOrEmpty(currentEmployee) || User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="text-white me-3 fw-semibold">
+                                <i class="bi bi-person-circle fs-5 align-middle me-1"></i>
+                                @currentEmployee
+                            </span>
+        
+                            <form class="form-inline m-0" asp-page="/Accounts/Logout" method="post">
+                                <button type="submit" class="btn btn-sm btn-light text-primary fw-bold px-3 shadow-sm">Logout</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-page="/Accounts/Login" class="btn btn-sm btn-light text-primary fw-bold px-4 shadow-sm">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                            </a>
+                        }
+                    </div>                 
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-white mt-auto py-3">
+        <div class="container text-center">
+            &copy; 2026 - Leave Management System - <a asp-area="" asp-page="/Privacy">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,84 @@
+﻿@page
+@model LeaveManagementPortal.Pages.Employees.AddEmployeeModel
+@{
+    ViewData["Title"] = "Add Employee";
+}
+<h2>Add New Employee</h2>
+
+@{
+    Html.RenderPartialAsync("_Message");
+}
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-control" placeholder="Enter Name" asp-for="NewEmployee.Name">
+        <span asp-validation-for="NewEmployee.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="text" class="form-control" placeholder="Enter Email" asp-for="NewEmployee.Email">
+        <span asp-validation-for="NewEmployee.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" class="form-control" placeholder="Enter Password" asp-for="NewEmployee.Password">
+        <span asp-validation-for="NewEmployee.Password" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Date Of Birth</label>
+        <input type="date" class="form-control" asp-for="NewEmployee.DateOfBirth" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+        <span asp-validation-for="NewEmployee.DateOfBirth" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Phone</label>
+        <input type="text" class="form-control" placeholder="Enter Phone" asp-for="NewEmployee.Phone">
+        <span asp-validation-for="NewEmployee.Phone" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Department</label>
+        <select class="form-control" asp-for="NewEmployee.DepartmentId" asp-items="Model.Department">
+            <option value="">-- Select a Department --</option>
+        </select>
+        <span asp-validation-for="NewEmployee.DepartmentId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Status</label>
+        <select class="form-control" asp-for="NewEmployee.Status" asp-items="Model.Status">
+            <option value="">-- Select a Status --</option>
+        </select>
+        <span asp-validation-for="NewEmployee.Status" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Profile Picture</label>
+        <input type="file" asp-for="ProfilePicture" class="form-control-file" accept="image/*" />
+        <span asp-validation-for="ProfilePicture" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3" onclick="SubmitForm();">Submit</button>
+    <a asp-page="/Employees/EmployeeList" class="btn btn-secondary mt-3">Cancel</a>
+
+</form>
+
+@section scripts
+{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/jquery.blockui.js"></script>
+
+    <script type="text/javascript">
+        function SubmitForm() {
+        $.blockUI({ message: '<h1>Processing...</h1>' });
+        }
+    </script>
+}

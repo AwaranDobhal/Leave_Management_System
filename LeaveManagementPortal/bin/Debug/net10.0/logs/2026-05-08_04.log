@@ -1,0 +1,33 @@
+13 |2026-05-08 09:58:46.0090 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |Calling list on get method
+13 |2026-05-08 09:58:46.0320 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.GetAllEmployees |Fetched all employee records.
+13 |2026-05-08 09:58:46.0370 |DEBUG |Data Layer |Data_Layer.EmployeeDB.GetAllEmployees |Retrieved 8 employee(s) from the database.
+13 |2026-05-08 09:58:46.0370 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |List page On Get method executed
+28 |2026-05-08 09:59:03.4766 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Calling Applied Leave List OnGet method
+28 |2026-05-08 09:59:03.4766 |DEBUG |Service Layer |Service_Layer.ApplyLeaveService.GetLeavesByEmployeeName |Retrieved 1 leave records for Employee: AWARAN DOBHAL
+28 |2026-05-08 09:59:03.4766 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Applied Leave List page OnGet method executed
+32 |2026-05-08 09:59:50.9168 |INFO |Data Layer |Data_Layer.ApplyLeaveDB.SubmitApplyLeave |Employee AWARAN DOBHAL applied for Sick Leave. ID: 4
+29 |2026-05-08 09:59:50.9168 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Calling Applied Leave List OnGet method
+29 |2026-05-08 09:59:50.9281 |DEBUG |Service Layer |Service_Layer.ApplyLeaveService.GetLeavesByEmployeeName |Retrieved 2 leave records for Employee: AWARAN DOBHAL
+29 |2026-05-08 09:59:50.9281 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Applied Leave List page OnGet method executed
+34 |2026-05-08 10:00:34.4757 |DEBUG |Service Layer |Service_Layer.ApplyWfhService.GetWfhByEmployeeName |Retrieved 1 WFH records for Employee: AWARAN DOBHAL
+24 |2026-05-08 10:00:45.9899 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Calling Applied Leave List OnGet method
+24 |2026-05-08 10:00:45.9899 |DEBUG |Service Layer |Service_Layer.ApplyLeaveService.GetLeavesByEmployeeName |Retrieved 2 leave records for Employee: AWARAN DOBHAL
+24 |2026-05-08 10:00:45.9899 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Applied Leave List page OnGet method executed
+25 |2026-05-08 10:01:03.3015 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |Calling list on get method
+25 |2026-05-08 10:01:03.3015 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.GetAllEmployees |Fetched all employee records.
+25 |2026-05-08 10:01:03.3015 |DEBUG |Data Layer |Data_Layer.EmployeeDB.GetAllEmployees |Retrieved 8 employee(s) from the database.
+25 |2026-05-08 10:01:03.3015 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |List page On Get method executed
+34 |2026-05-08 10:01:34.6245 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+34 |2026-05-08 10:01:34.6245 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+28 |2026-05-08 10:01:43.7714 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+28 |2026-05-08 10:01:43.7714 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 6 department(s) from the database.
+28 |2026-05-08 10:01:43.7714 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=6
+28 |2026-05-08 10:01:43.7714 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+8 |2026-05-08 10:01:50.1001 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+8 |2026-05-08 10:01:50.1001 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+19 |2026-05-08 10:01:56.9868 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+19 |2026-05-08 10:01:56.9868 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+24 |2026-05-08 10:02:01.4507 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |Calling list on get method
+24 |2026-05-08 10:02:01.4507 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.GetAllEmployees |Fetched all employee records.
+24 |2026-05-08 10:02:01.4507 |DEBUG |Data Layer |Data_Layer.EmployeeDB.GetAllEmployees |Retrieved 8 employee(s) from the database.
+24 |2026-05-08 10:02:01.4507 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |List page On Get method executed

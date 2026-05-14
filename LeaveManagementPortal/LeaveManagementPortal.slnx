@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../Core Layer/Core Layer.csproj" Id="abc9b7c7-152e-4968-90c6-53b7779820f0" />
+  <Project Path="../Data Layer/Data Layer.csproj" Id="4f769613-0470-403e-8f80-cd23f2c45514" />
+  <Project Path="../Service Layer/Service Layer.csproj" Id="86f6f65c-5af6-4c01-8892-4e541f0b25ec" />
+  <Project Path="LeaveManagementPortal.csproj" />
+</Solution>

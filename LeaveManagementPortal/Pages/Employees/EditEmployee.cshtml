@@ -1,0 +1,73 @@
+﻿@page "{id:int}"
+@model LeaveManagementPortal.Pages.Employees.EditEmployeeModel
+@{
+}
+
+<h2>Edit Employee</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label for="exampleInputName">Name</label>
+        <input type="text" class="form-control" placeholder="Enter Name" asp-for="EmployeeData.Name">
+        <span asp-validation-for="EmployeeData.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="exampleInputEmail">Email</label>
+        <input type="text" class="form-control" placeholder="Enter Email" asp-for="EmployeeData.Email">
+        <span asp-validation-for="EmployeeData.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+    <label>Password</label>
+    <input type="password" class="form-control" placeholder="Enter Password" 
+           asp-for="EmployeeData.Password" value="@Model.EmployeeData.Password" />
+    <span asp-validation-for="EmployeeData.Password" class="text-danger"></span>
+</div>
+
+    <div class="form-group">
+        <label>Date Of Birth</label>
+        <input type="date" class="form-control" asp-for="EmployeeData.DateOfBirth">
+        <span asp-validation-for="EmployeeData.DateOfBirth" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="exampleInputPhone">Phone</label>
+        <input type="text" class="form-control" placeholder="Enter Phone" asp-for="EmployeeData.Phone">
+        <span asp-validation-for="EmployeeData.Phone" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Department</label>
+        <select class="form-control" asp-for="EmployeeData.DepartmentId" asp-items="Model.Department">
+            <option value="">-- Select a Department --</option>
+        </select>
+        <span asp-validation-for="EmployeeData.DepartmentId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Status</label>
+        <select class="form-control" asp-for="EmployeeData.Status" asp-items="Model.Status">
+            <option value="">-- Select a Status --</option>
+        </select>
+        <span asp-validation-for="EmployeeData.Status" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <div class="form-group">
+    <label>Profile Picture</label>
+    <input type="file" asp-for="ProfilePicture" class="form-control-file" accept="image/*" />
+    <input type="hidden" asp-for="EmployeeData.ProfilePicture" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Update</button>
+    <a asp-page="/Employees/EmployeeList" class="btn btn-secondary mt-3">Cancel</a>
+</form>
+
+@section scripts
+{
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}

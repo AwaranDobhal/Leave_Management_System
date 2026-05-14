@@ -1,0 +1,38 @@
+﻿.navbar .dropdown-menu {
+    animation: slideDownFade 0.3s ease forwards;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    min-width: 220px;
+}
+
+@keyframes slideDownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar .dropdown-item {
+    border-radius: 0.3rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    color: #495057;
+    transition: all 0.2s ease-in-out;
+}
+
+    .navbar .dropdown-item:hover,
+    .navbar .dropdown-item:focus {
+        background-color: #e7f1ff;
+        color: #0d6efd;
+        transform: translateX(4px);
+    }
+
+.navbar .dropdown-divider {
+    margin: 0.4rem 0;
+    opacity: 0.15;
+}

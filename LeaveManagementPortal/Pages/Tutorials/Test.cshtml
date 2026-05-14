@@ -1,0 +1,56 @@
+﻿@page
+@model LeaveManagementPortal.Pages.Tutorials.TestModel
+@{
+}
+
+@* @{
+	Layout = "_Layout2";
+} *@
+
+
+@* <h1>
+	This is ASP.NET Tutorial
+</h1>
+<h3>
+	My Name is @Model.Name
+</h3>
+<h3>
+	My Location is @Model.Location
+</h3>
+
+<form method="post">
+	<label>Age</label><lable>
+	<input type="text" name="Age"/>
+	</lable>
+	<button type="submit">Submit</button>
+</form> *@
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Phone</th>
+            <th scope="col">Age</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model.EmployeeList)
+        {
+            <tr>
+                <td>
+                    @item.Name
+                </td>
+                <td>
+                    @item.Email
+                </td>
+                <td>
+                    @item.Phone
+                </td>
+                <td>
+                    @item.Age
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

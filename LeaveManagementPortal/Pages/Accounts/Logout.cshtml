@@ -1,0 +1,13 @@
+﻿@page
+@model LeaveManagementPortal.Pages.Accounts.LogoutModel
+@{
+    ViewData["Title"] = "Logout";
+}
+
+<div class="text-center">
+    <h3>Are you sure you want to log out?</h3>
+    <form method="post">
+        <button type="submit" class="btn btn-danger">Logout Now</button>
+        <a asp-page="/Employees/EmployeeList" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

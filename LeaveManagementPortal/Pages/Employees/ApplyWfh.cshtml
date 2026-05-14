@@ -1,0 +1,71 @@
+﻿@page
+@model LeaveManagementPortal.Pages.Employees.ApplyWfhModel
+@{
+    ViewData["Title"] = "Apply for WFH";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow rounded-3">
+                <div class="card-header bg-success text-white p-4 rounded-top">
+                    <h4 class="mb-0"><i class="bi bi-laptop me-2"></i>New WFH Application</h4>
+                    <div class="badge bg-light text-dark mt-2 mb-2 fs-6">
+                        Applying as: @(HttpContext.Session.GetString("Current Employee") ?? "Unknown User")
+                    </div>
+                    <p class="mb-0 text-white-50 small mt-1">Submit your work from home request below.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm"></div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-secondary">Start Date <span class="text-danger">*</span></label>
+                                <input type="date" asp-for="WfhApplication.StartDate" class="form-control" />
+                                <span asp-validation-for="WfhApplication.StartDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-secondary">End Date <span class="text-danger">*</span></label>
+                                <input type="date" asp-for="WfhApplication.EndDate" class="form-control" />
+                                <span asp-validation-for="WfhApplication.EndDate" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary">Duration</label>
+                            <div class="input-group">
+                                <input type="number" step="0.5" asp-for="WfhApplication.Duration" class="form-control text-center fw-bold text-success" />
+                                <span class="input-group-text bg-light">Days</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary">Reason for WFH <span class="text-danger">*</span></label>
+                            <textarea asp-for="WfhApplication.Reason" class="form-control" style="height: 120px"></textarea>
+                            <span asp-validation-for="WfhApplication.Reason" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-5 p-3 bg-light rounded border">
+                            <label class="form-label fw-semibold text-secondary"><i class="bi bi-paperclip"></i> Supporting Document (Optional)</label>
+                            <input type="file" asp-for="SupportingDocument" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                        </div>
+
+                        <hr class="mb-4">
+
+                        <div class="d-flex justify-content-end gap-3">
+                            <a href="/" class="btn btn-light px-4 border">Cancel</a>
+                            <button type="submit" class="btn btn-success px-5 shadow-sm">
+                                Submit Request <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
