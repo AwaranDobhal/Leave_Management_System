@@ -1,0 +1,4 @@
+20 |2026-06-08 20:24:02.1399 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |Calling list on get method
+20 |2026-06-08 20:24:02.1612 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.GetAllEmployees |Fetched all employee records.
+20 |2026-06-08 20:24:02.1654 |DEBUG |Data Layer |Data_Layer.EmployeeDB.GetAllEmployees |Retrieved 3 employee(s) from the database.
+20 |2026-06-08 20:24:02.1654 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |List page On Get method executed

@@ -1,51 +1,51 @@
 ﻿using Core_Layer.Business_Object;
-using MySql.Data.MySqlClient;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using NLog;
 using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 
 namespace Data_Layer
 {
     public class ApplyLeaveDB
     {
         public static Logger Log = LogManager.GetLogger("Data Layer");
-        private readonly I_DatabaseConnection dbConnection;
+        private readonly Database db;
 
-        public ApplyLeaveDB(I_DatabaseConnection dbProvider)
+        public ApplyLeaveDB()
         {
-            this.dbConnection = dbProvider;
+            db = DatabaseFactory.CreateDatabase("Local");
         }
+
+        // ==================== ADD ====================
 
         public void SubmitApplyLeave(ApplyLeave application)
         {
             try
             {
-                using (MySqlConnection conn = this.dbConnection.CreateConnection())
-                {
-                    conn.Open();
-                    string query = @"INSERT INTO ApplyLeave(EmployeeName, LeaveType, StartDate, EndDate, Duration, Reason, Status, 
-                                    DocumentPath, CreatedBy, UpdatedBy, IPAddress, CreatedOnUTC, UpdatedOnUTC) VALUES(@EmployeeName, 
-                                    @LeaveType, @StartDate, @EndDate, @Duration, @Reason, @Status, @DocumentPath, @CreatedBy, 
-                                    @UpdatedBy, @IPAddress, @CreatedOnUTC, @UpdatedOnUTC); SELECT LAST_INSERT_ID();";
+                string query = "INSERT INTO ApplyLeave(EmployeeName, LeaveType, StartDate, EndDate, Duration, Reason, Status, DocumentPath, " +
+                                 "CreatedBy, UpdatedBy, IPAddress, CreatedOnUTC, UpdatedOnUTC) VALUES(@EmployeeName, @LeaveType, @StartDate, " +
+                                    "@EndDate, @Duration, @Reason, @Status, @DocumentPath, @CreatedBy, @UpdatedBy, @IPAddress, @CreatedOnUTC, " +
+                                        "@UpdatedOnUTC); SELECT LAST_INSERT_ID();";
 
-                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@EmployeeName", application.EmployeeName);
-                        cmd.Parameters.AddWithValue("@LeaveType", application.LeaveType);
-                        cmd.Parameters.AddWithValue("@StartDate", application.StartDate);
-                        cmd.Parameters.AddWithValue("@EndDate", application.EndDate);
-                        cmd.Parameters.AddWithValue("@Duration", application.Duration);
-                        cmd.Parameters.AddWithValue("@Reason", application.Reason);
-                        cmd.Parameters.AddWithValue("@Status", "Pending");                    // Always starts as pending
-                        cmd.Parameters.AddWithValue("@DocumentPath", application.DocumentPath ?? (object)DBNull.Value);
-                        cmd.Parameters.AddWithValue("@CreatedBy", application.CreatedBy);
-                        cmd.Parameters.AddWithValue("@UpdatedBy", application.UpdatedBy);
-                        cmd.Parameters.AddWithValue("@IPAddress", application.IPAddress);
-                        cmd.Parameters.AddWithValue("@CreatedOnUTC", application.CreatedOnUTC);
-                        cmd.Parameters.AddWithValue("@UpdatedOnUTC", application.UpdatedOnUTC);
+                DbCommand cmd = db.GetSqlStringCommand(query);
 
-                        application.Id = Convert.ToInt32(cmd.ExecuteScalar());
-                    }
-                }
+                db.AddInParameter(cmd, "@EmployeeName", DbType.String, application.EmployeeName);
+                db.AddInParameter(cmd, "@LeaveType", DbType.String, application.LeaveType);
+                db.AddInParameter(cmd, "@StartDate", DbType.DateTime, application.StartDate);
+                db.AddInParameter(cmd, "@EndDate", DbType.DateTime, application.EndDate);
+                db.AddInParameter(cmd, "@Duration", DbType.Int32, application.Duration);
+                db.AddInParameter(cmd, "@Reason", DbType.String, application.Reason);
+                db.AddInParameter(cmd, "@Status", DbType.String, "Pending");
+                db.AddInParameter(cmd, "@DocumentPath", DbType.String, application.DocumentPath ?? (object)DBNull.Value);
+                db.AddInParameter(cmd, "@CreatedBy", DbType.String, application.CreatedBy);
+                db.AddInParameter(cmd, "@UpdatedBy", DbType.String, application.UpdatedBy);
+                db.AddInParameter(cmd, "@IPAddress", DbType.String, application.IPAddress);
+                db.AddInParameter(cmd, "@CreatedOnUTC", DbType.DateTime, application.CreatedOnUTC);
+                db.AddInParameter(cmd, "@UpdatedOnUTC", DbType.DateTime, application.UpdatedOnUTC);
+
+                application.Id = Convert.ToInt32(db.ExecuteScalar(cmd));
                 Log.Info($"Employee {application.EmployeeName} applied for {application.LeaveType}. ID: {application.Id}");
             }
             catch (Exception ex)
@@ -55,55 +55,60 @@ namespace Data_Layer
             }
         }
 
+        // ==================== READ ====================
 
         public List<ApplyLeave> GetLeavesByEmployeeName(string employeeName)
         {
             List<ApplyLeave> leaveList = new List<ApplyLeave>();
 
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+            string query = "SELECT Id, EmployeeName, LeaveType, StartDate, EndDate, Duration, Reason, Status, DocumentPath, CreatedBy, UpdatedBy," +
+                            "IPAddress, CreatedOnUTC, UpdatedOnUTC FROM ApplyLeave WHERE EmployeeName = @EmployeeName";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@EmployeeName", DbType.String, employeeName);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-
-                string query = @"SELECT Id, EmployeeName, LeaveType, StartDate, EndDate, Duration, Reason, Status, DocumentPath, 
-                                CreatedBy, UpdatedBy, IPAddress, CreatedOnUTC, UpdatedOnUTC FROM ApplyLeave WHERE 
-                                 EmployeeName = @EmployeeName";
-
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@EmployeeName", employeeName);
-
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            leaveList.Add(new ApplyLeave(reader));
-                        }
-                    }
-                }
+                while (reader.Read())
+                    leaveList.Add(new ApplyLeave(reader));
             }
+
             return leaveList;
         }
+
+        // ==================== DELETE ====================
 
         public void DeleteLeaveRequest(int id)
         {
             try
             {
-                using (MySqlConnection conn = this.dbConnection.CreateConnection())
-                {
-                    conn.Open();
-                    string query = "DELETE FROM ApplyLeave WHERE Id = @Id;";
+                string query = "DELETE FROM ApplyLeave WHERE Id = @Id;";
 
-                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@Id", id);
-                        cmd.ExecuteNonQuery();
-                    }
-                }
+                DbCommand cmd = db.GetSqlStringCommand(query);
+                db.AddInParameter(cmd, "@Id", DbType.Int32, id);
+
+                db.ExecuteNonQuery(cmd);
             }
             catch (Exception)
             {
                 throw;
             }
+        }
+
+        // ==================== CHECK ====================
+
+        public bool CheckIfLeaveExists(string employeeName, string leaveType, DateTime startDate, DateTime endDate)
+        {
+            string query = "SELECT EXISTS(SELECT 1 FROM ApplyLeave WHERE EmployeeName = @EmployeeName AND LeaveType = @LeaveType AND " +
+                            "StartDate <= @EndDate AND EndDate >= @StartDate)";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@EmployeeName", DbType.String, employeeName);
+            db.AddInParameter(cmd, "@LeaveType", DbType.String, leaveType);
+            db.AddInParameter(cmd, "@StartDate", DbType.DateTime, startDate.Date);
+            db.AddInParameter(cmd, "@EndDate", DbType.DateTime, endDate.Date);
+
+            return Convert.ToBoolean(db.ExecuteScalar(cmd));
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using MySql.Data.MySqlClient;
 
 namespace Core_Layer.Business_Object
@@ -21,7 +22,7 @@ namespace Core_Layer.Business_Object
 
         public ApplyOnDuty() { }
 
-        public ApplyOnDuty(MySqlDataReader reader)
+        public ApplyOnDuty(IDataReader reader)
         {
             Id = Convert.ToInt32(reader["Id"]);
             EmployeeName = reader["EmployeeName"].ToString();

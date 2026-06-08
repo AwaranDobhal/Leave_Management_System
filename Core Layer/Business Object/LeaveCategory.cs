@@ -1,6 +1,7 @@
 ﻿using System;
 using MySql.Data.MySqlClient;
 using Core_Layer.Business_Object;
+using System.Data;
 
 namespace Core_Layer
 {
@@ -13,7 +14,7 @@ namespace Core_Layer
         public string IPAddress { get; set; }
 
         public LeaveCategory() { }
-        public LeaveCategory(MySqlDataReader reader) : base(reader)
+        public LeaveCategory(IDataReader reader) : base(reader)
         {
             LeaveCategoryId = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : default;
             Title = reader["Title"] != DBNull.Value ? (string)reader["Title"] : default;

@@ -51,5 +51,42 @@ namespace LeaveManagementPortal.Pages.Leaves
 
             return RedirectToPage();
         }
+
+        public async Task OnGetDownload(string fileName)
+        {
+            string folderPath = @"E:\Microsoft Visual Studio\Leave Management System\LeaveManagementPortal\LeaveDocuments";
+            string filePath = Path.Combine(folderPath, fileName);
+
+            if (!System.IO.File.Exists(filePath))
+            {
+                Response.StatusCode = 404;
+                return;
+            }
+
+            string extension = Path.GetExtension(fileName).ToLowerInvariant();
+            string contentType = extension switch
+            {
+                ".pdf" => "application/pdf",
+                ".jpg" => "image/jpeg",
+                ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".doc" => "application/msword",
+                ".docx" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                _ => "application/octet-stream"
+            };
+
+            byte[] fileBytes = await System.IO.File.ReadAllBytesAsync(filePath);
+
+            Response.Clear();
+            Response.Headers.Clear();
+            Response.ContentType = contentType;
+            Response.Headers["Content-Disposition"] = $"inline; filename=\"{fileName}\"";
+            Response.Headers["Content-Length"] = fileBytes.Length.ToString();
+            Response.Headers["Cache-Control"] = "no-cache";
+
+            await Response.Body.WriteAsync(fileBytes, 0, fileBytes.Length);
+            await Response.Body.FlushAsync();
+        }
+
     }
 }

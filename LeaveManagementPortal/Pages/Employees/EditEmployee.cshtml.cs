@@ -86,7 +86,7 @@ namespace LeaveManagementPortal.Pages.Employees
             if (ProfilePicture != null && ProfilePicture.Length > 0)
             {
                 string fileName = $"{Guid.NewGuid()}_{ProfilePicture.FileName}";
-                string FilePath = $"E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\ProfilePicture\\{fileName}";
+                string FilePath = $"E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\ProfilePicture\\{fileName}";
 
                 using (Stream filestream = new FileStream(FilePath, FileMode.Create, FileAccess.Write))
                 {

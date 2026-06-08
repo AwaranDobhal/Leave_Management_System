@@ -34,7 +34,7 @@ namespace LeaveManagementPortal.Pages.Leaves
         public void OnGet()
         {
             var leaveTypeList = leaveService.GetAllCategories();
-            LeaveTypes = new SelectList(leaveTypeList, "Id", "Title");
+            LeaveTypes = new SelectList(leaveTypeList, "Title", "Title");
 
             LeaveApplication = new ApplyLeave { StartDate = DateTime.Today, EndDate = DateTime.Today.AddDays(1) };
         }
@@ -59,6 +59,7 @@ namespace LeaveManagementPortal.Pages.Leaves
 
                 return Page();
             }
+
             if (LeaveApplication.EndDate < LeaveApplication.StartDate)
             {
                 ModelState.AddModelError("LeaveApplication.EndDate", "End date cannot be earlier than start date.");
@@ -71,11 +72,24 @@ namespace LeaveManagementPortal.Pages.Leaves
 
             LeaveApplication.EmployeeName = HttpContext.Session.GetString("Current Employee") ?? "Unknown User";
 
+            bool isDuplicate = leaveDb.CheckIfLeaveExists(LeaveApplication.EmployeeName, LeaveApplication.LeaveType, LeaveApplication.StartDate, LeaveApplication.EndDate);
+
+            if (isDuplicate)
+            {
+                // Add an error that will display in the asp-validation-summary at the top of the form
+                ModelState.AddModelError(string.Empty, $"You have already applied for a {LeaveApplication.LeaveType} on this period.");
+
+                var leaveTypeList = leaveService.GetAllCategories();
+                LeaveTypes = new SelectList(leaveTypeList, "Id", "Title");
+
+                return Page();
+            }
+
             if (SupportingDocument != null && SupportingDocument.Length > 0)
             {
                 string uniqueFileName = $"{Guid.NewGuid()}_{SupportingDocument.FileName}";
 
-                string FilePath = $"E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\LeaveDocuments\\{uniqueFileName}";
+                string FilePath = $"E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\LeaveDocuments\\{uniqueFileName}";
 
                 using (Stream filestream = new FileStream(FilePath, FileMode.Create, FileAccess.Write))
                 {
@@ -95,7 +109,7 @@ namespace LeaveManagementPortal.Pages.Leaves
                 ModelState.AddModelError(string.Empty, $"CRITICAL DATABASE ERROR: {ex.Message}");
 
                 var leaveTypeList = leaveService.GetAllCategories();
-                LeaveTypes = new SelectList(leaveTypeList, "Id", "Title");
+                LeaveTypes = new SelectList(leaveTypeList, "Title", "Title");
 
                 return Page();
             }

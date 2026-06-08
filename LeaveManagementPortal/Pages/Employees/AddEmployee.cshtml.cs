@@ -9,7 +9,7 @@ using Service_Layer;
 
 namespace LeaveManagementPortal.Pages.Employees
 {
-    [Authorize]
+    //[Authorize]
     public class AddEmployeeModel : BaseModel
     {
         private readonly IEmployeeService employeeService;
@@ -29,6 +29,11 @@ namespace LeaveManagementPortal.Pages.Employees
 
         public void OnGet()
         {
+            NewEmployee = new Employee
+            {
+                DateOfBirth = DateTime.Today
+            };
+
             var departmentList = departmentService.GetAllDepartments();
             Department = new SelectList(departmentList, "Id", "Name");
 
@@ -58,13 +63,22 @@ namespace LeaveManagementPortal.Pages.Employees
 
             if (ProfilePicture != null && ProfilePicture.Length > 0)
             {
-                string FilePath = $"E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\ProfilePicture\\{Guid.NewGuid()}_{ProfilePicture.FileName}";
+                string folderPath = @"E:\Microsoft Visual Studio\Leave Management System\LeaveManagementPortal\ProfilePicture";
 
-                using (Stream filestream = new FileStream(FilePath, FileMode.Create, FileAccess.Write))
+                if (!Directory.Exists(folderPath))
                 {
-                    ProfilePicture.CopyTo(filestream);
+                    Directory.CreateDirectory(folderPath);
                 }
-                employee.ProfilePicture = ProfilePicture.FileName;
+
+                string uniqueFileName = $"{Guid.NewGuid()}_{Path.GetFileName(ProfilePicture.FileName)}";
+                string filePath = Path.Combine(folderPath, uniqueFileName);
+
+                using (var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write))
+                {
+                    ProfilePicture.CopyTo(fileStream);
+                }
+
+                employee.ProfilePicture = uniqueFileName;
             }
 
             OperationResult operationResult = employeeService.AddEmployee(employee);

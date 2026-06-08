@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
       "BouncyCastle.Cryptography/2.6.2": {
@@ -109,6 +109,42 @@
           }
         }
       },
+      "Microsoft.EntityFrameworkCore/10.0.8": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Abstractions": "10.0.8",
+          "Microsoft.EntityFrameworkCore.Analyzers": "10.0.8"
+        },
+        "compile": {
+          "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props": {}
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Abstractions/10.0.8": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Analyzers/10.0.8": {
+        "type": "package"
+      },
       "Microsoft.NETCore.Platforms/3.0.0-preview6.19303.8": {
         "type": "package",
         "compile": {
@@ -118,7 +154,7 @@
           "lib/netstandard1.0/_._": {}
         }
       },
-      "MySql.Data/9.6.0": {
+      "MySql.Data/9.7.0": {
         "type": "package",
         "dependencies": {
           "BouncyCastle.Cryptography": "2.6.2",
@@ -423,7 +459,7 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
-          "MySql.Data": "9.6.0"
+          "MySql.Data": "9.7.0"
         },
         "compile": {
           "bin/placeholder/Core Layer.dll": {}
@@ -437,8 +473,11 @@
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
           "Core Layer": "1.0.0",
-          "MySql.Data": "9.6.0",
-          "NLog": "6.1.2"
+          "EnterpriseLibrary.Data.NetCore": "6.3.2",
+          "Microsoft.EntityFrameworkCore": "10.0.8",
+          "MySql.Data": "9.7.0",
+          "NLog": "6.1.2",
+          "System.Data.SqlClient": "4.9.1"
         },
         "compile": {
           "bin/placeholder/Data Layer.dll": {}
@@ -453,7 +492,6 @@
         "dependencies": {
           "Core Layer": "1.0.0",
           "Data Layer": "1.0.0",
-          "MySql.Data": "9.6.0",
           "NLog": "6.1.2"
         },
         "compile": {
@@ -628,6 +666,51 @@
         "lib/netstandard2.1/K4os.Hash.xxHash.xml"
       ]
     },
+    "Microsoft.EntityFrameworkCore/10.0.8": {
+      "sha512": "EJx+fIBMgBlgD+ublKCn+GTOJkw3UqV7xOjYWBRVdUYyIm8UfvAsmSOPFiIInsWTHyMEYUJ9gCJY1jwX+6UB7w==",
+      "type": "package",
+      "path": "microsoft.entityframeworkcore/10.0.8",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props",
+        "lib/net10.0/Microsoft.EntityFrameworkCore.dll",
+        "lib/net10.0/Microsoft.EntityFrameworkCore.xml",
+        "microsoft.entityframeworkcore.10.0.8.nupkg.sha512",
+        "microsoft.entityframeworkcore.nuspec"
+      ]
+    },
+    "Microsoft.EntityFrameworkCore.Abstractions/10.0.8": {
+      "sha512": "jbKDXWPZQhuPHygMnwzNOqxBADVcpRVytcKYZsA++QqhPkpF93Ta8o5mbJQGrARSjlkr9WtOaADV97EDMOZ7DA==",
+      "type": "package",
+      "path": "microsoft.entityframeworkcore.abstractions/10.0.8",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll",
+        "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.xml",
+        "microsoft.entityframeworkcore.abstractions.10.0.8.nupkg.sha512",
+        "microsoft.entityframeworkcore.abstractions.nuspec"
+      ]
+    },
+    "Microsoft.EntityFrameworkCore.Analyzers/10.0.8": {
+      "sha512": "M3BZ8JH8rB6BE7dO2g9iVbrHLnEz9wMXT6q+tDR6Nq3gyP3KmBj5OTiZGxyF3vesjOQNKanYoPGSNBR4kR2llg==",
+      "type": "package",
+      "path": "microsoft.entityframeworkcore.analyzers/10.0.8",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "analyzers/dotnet/cs/Microsoft.EntityFrameworkCore.Analyzers.dll",
+        "docs/PACKAGE.md",
+        "microsoft.entityframeworkcore.analyzers.10.0.8.nupkg.sha512",
+        "microsoft.entityframeworkcore.analyzers.nuspec"
+      ]
+    },
     "Microsoft.NETCore.Platforms/3.0.0-preview6.19303.8": {
       "sha512": "9nE9InmtkWL1ZIAvzZPoe8zzr8JNrmyofR5++0NCLomrLSbR70b60hLXFE/7vXIVgbKdTo3CTsCcFTOSZoOIEw==",
       "type": "package",
@@ -645,10 +728,10 @@
         "version.txt"
       ]
     },
-    "MySql.Data/9.6.0": {
-      "sha512": "jjCXNBxLLQHBcyYyOP4yp5jqljStH2qGFXXg3jBMdwYQk9ihpLH9BXoMyc/J3421pENBDjCf/eGi9Ow0Ib7LUA==",
+    "MySql.Data/9.7.0": {
+      "sha512": "yJRZnwqOaKd7DXdbim2/gznKnt4kJEYUe/+PdbopY0WC+2UPcYGOtuSrHrBOAoKEpO66p5TGwlP4hQ233SBAKA==",
       "type": "package",
-      "path": "mysql.data/9.6.0",
+      "path": "mysql.data/9.7.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -670,7 +753,7 @@
         "lib/netstandard2.1/MySql.Data.dll",
         "lib/netstandard2.1/MySql.Data.xml",
         "logo-mysql-170x115.png",
-        "mysql.data.9.6.0.nupkg.sha512",
+        "mysql.data.9.7.0.nupkg.sha512",
         "mysql.data.nuspec",
         "runtimes/win-x64/native/comerr64.dll",
         "runtimes/win-x64/native/gssapi64.dll",
@@ -1099,7 +1182,8 @@
       "Core Layer >= 1.0.0",
       "Data Layer >= 1.0.0",
       "EnterpriseLibrary.Data.NetCore >= 6.3.2",
-      "MySql.Data >= 9.6.0",
+      "Microsoft.EntityFrameworkCore >= 10.0.8",
+      "MySql.Data >= 9.7.0",
       "NLog >= 6.1.2",
       "Service Layer >= 1.0.0",
       "System.Data.SqlClient >= 4.9.1"
@@ -1107,19 +1191,19 @@
   },
   "packageFolders": {
     "C:\\Users\\awara\\.nuget\\packages\\": {},
-    "C:\\Visual Studio\\Shared\\NuGetPackages": {}
+    "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\LeaveManagementPortal.csproj",
+      "projectUniqueName": "E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\LeaveManagementPortal.csproj",
       "projectName": "LeaveManagementPortal",
-      "projectPath": "E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\LeaveManagementPortal.csproj",
+      "projectPath": "E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\LeaveManagementPortal.csproj",
       "packagesPath": "C:\\Users\\awara\\.nuget\\packages\\",
-      "outputPath": "E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\obj\\",
+      "outputPath": "E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Visual Studio\\Shared\\NuGetPackages"
+        "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
         "C:\\Users\\awara\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -1138,14 +1222,14 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj": {
-              "projectPath": "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj"
+            "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj": {
+              "projectPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj"
             },
-            "E:\\Visual Studio\\C# Programming\\Data Layer\\Data Layer.csproj": {
-              "projectPath": "E:\\Visual Studio\\C# Programming\\Data Layer\\Data Layer.csproj"
+            "E:\\Microsoft Visual Studio\\Leave Management System\\Data Layer\\Data Layer.csproj": {
+              "projectPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Data Layer\\Data Layer.csproj"
             },
-            "E:\\Visual Studio\\C# Programming\\Service Layer\\Service Layer.csproj": {
-              "projectPath": "E:\\Visual Studio\\C# Programming\\Service Layer\\Service Layer.csproj"
+            "E:\\Microsoft Visual Studio\\Leave Management System\\Service Layer\\Service Layer.csproj": {
+              "projectPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Service Layer\\Service Layer.csproj"
             }
           }
         }
@@ -1160,7 +1244,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.200"
+      "SdkAnalysisLevel": "10.0.300"
     },
     "frameworks": {
       "net10.0": {
@@ -1171,9 +1255,13 @@
             "target": "Package",
             "version": "[6.3.2, )"
           },
+          "Microsoft.EntityFrameworkCore": {
+            "target": "Package",
+            "version": "[10.0.8, )"
+          },
           "MySql.Data": {
             "target": "Package",
-            "version": "[9.6.0, )"
+            "version": "[9.7.0, )"
           },
           "NLog": {
             "target": "Package",
@@ -1203,7 +1291,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

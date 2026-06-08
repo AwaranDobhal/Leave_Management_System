@@ -1,0 +1,33 @@
+22 |2026-06-07 09:57:54.7776 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Calling Applied Leave List OnGet method
+22 |2026-06-07 09:57:54.8030 |DEBUG |Service Layer |Service_Layer.ApplyLeaveService.GetLeavesByEmployeeName |Retrieved 1 leave records for Employee: Awaran Dobhal
+22 |2026-06-07 09:57:54.8030 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Applied Leave List page OnGet method executed
+24 |2026-06-07 09:58:28.2602 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+24 |2026-06-07 09:58:28.2602 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+18 |2026-06-07 10:07:21.6079 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+18 |2026-06-07 10:07:21.6285 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+18 |2026-06-07 10:09:13.6248 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+18 |2026-06-07 10:09:13.6427 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+20 |2026-06-07 10:11:03.3815 |INFO |Data Layer |Data_Layer.ApplyLeaveDB.SubmitApplyLeave |Employee Awaran Dobhal applied for Sick Leave. ID: 7
+25 |2026-06-07 10:11:03.4092 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Calling Applied Leave List OnGet method
+25 |2026-06-07 10:11:03.4092 |DEBUG |Service Layer |Service_Layer.ApplyLeaveService.GetLeavesByEmployeeName |Retrieved 2 leave records for Employee: Awaran Dobhal
+25 |2026-06-07 10:11:03.4092 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Applied Leave List page OnGet method executed
+25 |2026-06-07 10:11:41.2726 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Calling Applied Leave List OnGet method
+25 |2026-06-07 10:11:41.2726 |DEBUG |Service Layer |Service_Layer.ApplyLeaveService.GetLeavesByEmployeeName |Retrieved 1 leave records for Employee: Awaran Dobhal
+25 |2026-06-07 10:11:41.2726 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Applied Leave List page OnGet method executed
+10 |2026-06-07 10:11:49.1928 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+10 |2026-06-07 10:11:49.1928 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+6 |2026-06-07 10:14:09.1476 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+6 |2026-06-07 10:14:09.1721 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+20 |2026-06-07 10:14:23.9455 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+20 |2026-06-07 10:14:23.9455 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+20 |2026-06-07 10:15:33.4116 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+20 |2026-06-07 10:15:33.4309 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+18 |2026-06-07 10:15:47.8149 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+18 |2026-06-07 10:15:47.8151 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+20 |2026-06-07 10:16:10.0293 |INFO |Data Layer |Data_Layer.ApplyLeaveDB.SubmitApplyLeave |Employee Awaran Dobhal applied for 1. ID: 8
+20 |2026-06-07 10:16:10.0331 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Calling Applied Leave List OnGet method
+20 |2026-06-07 10:16:10.0554 |DEBUG |Service Layer |Service_Layer.ApplyLeaveService.GetLeavesByEmployeeName |Retrieved 2 leave records for Employee: Awaran Dobhal
+20 |2026-06-07 10:16:10.0554 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Applied Leave List page OnGet method executed
+18 |2026-06-07 10:16:18.5364 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Calling Applied Leave List OnGet method
+18 |2026-06-07 10:16:18.5364 |DEBUG |Service Layer |Service_Layer.ApplyLeaveService.GetLeavesByEmployeeName |Retrieved 1 leave records for Employee: Awaran Dobhal
+18 |2026-06-07 10:16:18.5364 |DEBUG |Data Layer |LeaveManagementPortal.Pages.Leaves.AppliedLeaveListModel.OnGet |Applied Leave List page OnGet method executed

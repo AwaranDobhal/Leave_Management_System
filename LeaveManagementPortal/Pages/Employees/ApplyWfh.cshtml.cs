@@ -63,10 +63,18 @@ namespace LeaveManagementPortal.Pages.Employees
             WfhApplication.CreatedOnUTC = DateTime.UtcNow;
             WfhApplication.UpdatedOnUTC = DateTime.UtcNow;
 
+            bool isDuplicate = wfhDb.CheckIfWFHExists(currentUser, WfhApplication.StartDate, WfhApplication.EndDate);
+
+            if (isDuplicate)
+            {
+                ModelState.AddModelError(string.Empty, "You have already applied for WFH on this period.");
+                return Page();
+            }
+
             if (SupportingDocument != null && SupportingDocument.Length > 0)
             {
                 string uniqueFileName = $"{Guid.NewGuid()}_{SupportingDocument.FileName}";
-                string FilePath = $"E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\WFHDocuments\\{uniqueFileName}";
+                string FilePath = $"E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\WFHDocuments\\{uniqueFileName}";
 
                 using (Stream filestream = new FileStream(FilePath, FileMode.Create, FileAccess.Write))
                 {

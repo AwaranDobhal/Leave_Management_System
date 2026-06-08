@@ -1,51 +1,49 @@
 ﻿using Core_Layer;
 using Core_Layer.Business_Object;
-using MySql.Data.MySqlClient;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using NLog;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 
 namespace Data_Layer
 {
     public class LeaveCategoryDB
     {
         public static Logger Log = LogManager.GetLogger("Data Layer");
-        private readonly I_DatabaseConnection dbConnection;
+        private readonly Database db;
 
-        public LeaveCategoryDB(I_DatabaseConnection dbProvider)
+        public LeaveCategoryDB()
         {
-            this.dbConnection = dbProvider;
+            db = DatabaseFactory.CreateDatabase("Local");
         }
 
-        private const string SelectColumns = "LeaveCategoryId AS Id, Title, Description, IsDocumentRequired, CreatedBy, UpdatedBy, CreatedOnUTC, UpdatedOnUTC, IPAddress";
+        private const string SelectColumns = "LeaveCategoryId AS Id, Title, Description, IsDocumentRequired, CreatedBy, UpdatedBy, CreatedOnUTC," +
+                                              "UpdatedOnUTC, IPAddress";
 
-        // ─── Add Leave Category ──────────────────────────────────────────────────────────
+        // ==================== ADD ====================
 
         public void AddLeaveCategory(LeaveCategory category)
         {
             try
             {
-                using (MySqlConnection conn = this.dbConnection.CreateConnection())
-                {
-                    conn.Open();
-                    string query = @"INSERT INTO leave_category (Title, Description, IsDocumentRequired, CreatedBy, UpdatedBy, CreatedOnUTC, UpdatedOnUTC, IPAddress)
-                             VALUES (@Title, @Description, @IsDocumentRequired, @CreatedBy, @UpdatedBy, @CreatedOnUTC, @UpdatedOnUTC, @IPAddress);
-                             SELECT LAST_INSERT_ID();";
+                string query = "INSERT INTO leave_category(Title, Description, IsDocumentRequired, CreatedBy, UpdatedBy, CreatedOnUTC," +
+                                "UpdatedOnUTC, IPAddress) VALUES(@Title, @Description, @IsDocumentRequired, @CreatedBy, @UpdatedBy, " +
+                                "@CreatedOnUTC, @UpdatedOnUTC, @IPAddress); SELECT LAST_INSERT_ID();";
 
-                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@Title", category.Title);
-                        cmd.Parameters.AddWithValue("@Description", category.Description ?? (object)DBNull.Value);
-                        cmd.Parameters.AddWithValue("@IsDocumentRequired", category.IsDocumentRequired);
-                        cmd.Parameters.AddWithValue("@CreatedBy", category.CreatedBy ?? "System");
-                        cmd.Parameters.AddWithValue("@UpdatedBy", category.UpdatedBy ?? "System");
-                        cmd.Parameters.AddWithValue("@CreatedOnUTC", category.CreatedOnUTC);
-                        cmd.Parameters.AddWithValue("@UpdatedOnUTC", category.UpdatedOnUTC);
-                        cmd.Parameters.AddWithValue("@IPAddress", category.IPAddress ?? "127.0.0.1");
+                DbCommand cmd = db.GetSqlStringCommand(query);
 
-                        category.Id = Convert.ToInt32(cmd.ExecuteScalar());
-                    }
-                }
+                db.AddInParameter(cmd, "@Title", DbType.String, category.Title);
+                db.AddInParameter(cmd, "@Description", DbType.String, category.Description ?? (object)DBNull.Value);
+                db.AddInParameter(cmd, "@IsDocumentRequired", DbType.Boolean, category.IsDocumentRequired);
+                db.AddInParameter(cmd, "@CreatedBy", DbType.String, category.CreatedBy ?? "System");
+                db.AddInParameter(cmd, "@UpdatedBy", DbType.String, category.UpdatedBy ?? "System");
+                db.AddInParameter(cmd, "@CreatedOnUTC", DbType.DateTime, category.CreatedOnUTC);
+                db.AddInParameter(cmd, "@UpdatedOnUTC", DbType.DateTime, category.UpdatedOnUTC);
+                db.AddInParameter(cmd, "@IPAddress", DbType.String, category.IPAddress ?? "127.0.0.1");
+
+                category.Id = Convert.ToInt32(db.ExecuteScalar(cmd));
                 Log.Info($"Added new leave category: {category.Title} (ID: {category.Id})");
             }
             catch (Exception ex)
@@ -55,25 +53,20 @@ namespace Data_Layer
             }
         }
 
-        // ─── Read Leave Categories ──────────────────────────────────────────────────────
+        // ==================== READ ====================
 
         public List<LeaveCategory> GetAllLeaveCategories()
         {
             List<LeaveCategory> categoryList = new List<LeaveCategory>();
 
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = $"SELECT {SelectColumns} FROM leave_category";
+            string query = $"SELECT {SelectColumns} FROM leave_category";
 
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                using (MySqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        categoryList.Add(new LeaveCategory(reader));
-                    }
-                }
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
+            {
+                while (reader.Read())
+                    categoryList.Add(new LeaveCategory(reader));
             }
 
             Log.Debug($"Retrieved {categoryList.Count} leave category(s).");
@@ -84,64 +77,62 @@ namespace Data_Layer
         {
             if (id <= 0) return null;
 
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+            string query = $"SELECT {SelectColumns} FROM leave_category WHERE LeaveCategoryId = @Id";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@Id", DbType.Int32, id);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                string query = $"SELECT {SelectColumns} FROM leave_category WHERE LeaveCategoryId = @Id";
-
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Id", id);
-
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                            return new LeaveCategory(reader);
-                    }
-                }
+                if (reader.Read())
+                    return new LeaveCategory(reader);
             }
+
             return null;
         }
 
-        // ─── Update Leave Category ──────────────────────────────────────────────────────
+        // ==================== UPDATE ====================
 
         public void UpdateLeaveCategory(LeaveCategory category)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = @"UPDATE leave_category SET Title = @Title, Description = @Description, IsDocumentRequired = @IsDocumentRequired, UpdatedBy = @UpdatedBy,
-                                UpdatedOnUTC = @UpdatedOnUTC, IPAddress = @IPAddress WHERE LeaveCategoryId = @LeaveCategoryId";
+            string query = "UPDATE leave_category SET Title=@Title, Description=@Description, IsDocumentRequired=@IsDocumentRequired, " +
+                            "UpdatedBy=@UpdatedBy, UpdatedOnUTC=@UpdatedOnUTC, IPAddress=@IPAddress WHERE LeaveCategoryId=@LeaveCategoryId";
 
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@LeaveCategoryId", category.Id);
-                    cmd.Parameters.AddWithValue("@IPAddress", category.IPAddress);
-                    cmd.Parameters.AddWithValue("@Title", category.Title);
-                    cmd.Parameters.AddWithValue("@Description", category.Description ?? (object)DBNull.Value);
-                    cmd.Parameters.AddWithValue("@IsDocumentRequired", category.IsDocumentRequired);
-                    cmd.Parameters.AddWithValue("@UpdatedBy", category.UpdatedBy);
-                    cmd.Parameters.AddWithValue("@UpdatedOnUTC", category.UpdatedOnUTC);
-                    cmd.ExecuteNonQuery();
-                }
-            }
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            db.AddInParameter(cmd, "@LeaveCategoryId", DbType.Int32, category.Id);
+            db.AddInParameter(cmd, "@Title", DbType.String, category.Title);
+            db.AddInParameter(cmd, "@Description", DbType.String, category.Description ?? (object)DBNull.Value);
+            db.AddInParameter(cmd, "@IsDocumentRequired", DbType.Boolean, category.IsDocumentRequired);
+            db.AddInParameter(cmd, "@UpdatedBy", DbType.String, category.UpdatedBy);
+            db.AddInParameter(cmd, "@UpdatedOnUTC", DbType.DateTime, category.UpdatedOnUTC);
+            db.AddInParameter(cmd, "@IPAddress", DbType.String, category.IPAddress);
+
+            db.ExecuteNonQuery(cmd);
         }
 
-        // ─── Delete Leave Category ──────────────────────────────────────────────────────
+        // ==================== DELETE ====================
 
         public void DeleteLeaveCategory(int id)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = "DELETE FROM leave_category WHERE LeaveCategoryId = @Id";
+            string query = "DELETE FROM leave_category WHERE LeaveCategoryId=@Id";
 
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Id", id);
-                    cmd.ExecuteNonQuery();
-                }
-            }
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@Id", DbType.Int32, id);
+
+            db.ExecuteNonQuery(cmd);
+        }
+
+        // ==================== CHECK ====================
+
+        public bool IsLeaveCategoryExists(string categoryName)
+        {
+            string query = "SELECT COUNT(*) FROM leave_category WHERE Title = @Title";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@Title", DbType.String, categoryName);
+
+            return Convert.ToInt32(db.ExecuteScalar(cmd)) > 0;
         }
     }
 }

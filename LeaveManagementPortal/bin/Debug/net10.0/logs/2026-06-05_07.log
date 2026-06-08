@@ -1,0 +1,111 @@
+7 |2026-06-05 12:32:08.6398 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 1 department(s) from the database.
+7 |2026-06-05 12:32:08.6398 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=1
+14 |2026-06-05 12:37:11.8737 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 1 department(s) from the database.
+14 |2026-06-05 12:37:11.8884 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=1
+14 |2026-06-05 12:37:17.4780 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 1 department(s) from the database.
+14 |2026-06-05 12:37:17.4780 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=1
+8 |2026-06-05 12:42:58.8982 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 1 department(s) from the database.
+8 |2026-06-05 12:42:58.9088 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=1
+18 |2026-06-05 12:44:05.5766 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 1 department(s) from the database.
+18 |2026-06-05 12:44:05.5988 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=1
+27 |2026-06-05 12:46:34.4677 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.AddEmployee |Attempting to add employee: Shivam Godiyal.
+18 |2026-06-05 12:46:34.5242 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |Calling list on get method
+18 |2026-06-05 12:46:34.5242 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.GetAllEmployees |Fetched all employee records.
+18 |2026-06-05 12:46:34.5242 |DEBUG |Data Layer |Data_Layer.EmployeeDB.GetAllEmployees |Retrieved 2 employee(s) from the database.
+18 |2026-06-05 12:46:34.5242 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |List page On Get method executed
+27 |2026-06-05 12:47:01.7732 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+27 |2026-06-05 12:47:01.7732 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 1 department(s) from the database.
+27 |2026-06-05 12:47:01.7732 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=1
+27 |2026-06-05 12:47:01.7732 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+18 |2026-06-05 12:48:16.4646 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 1 department(s) from the database.
+18 |2026-06-05 12:48:16.4831 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=1
+18 |2026-06-05 12:48:34.2933 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+18 |2026-06-05 12:48:34.2933 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 1 department(s) from the database.
+18 |2026-06-05 12:48:34.2933 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=1
+18 |2026-06-05 12:48:34.2933 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+28 |2026-06-05 12:49:19.1745 |DEBUG |Service Layer |Service_Layer.DepartmentService.AddDepartment |AUDIT | Action=AddDepartment    | Name=Automation 
+28 |2026-06-05 12:49:19.1893 |INFO |Data Layer |Data_Layer.DepartmentDB.AddDepartment |Successfully inserted department. New ID: 2
+27 |2026-06-05 12:49:19.1893 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+27 |2026-06-05 12:49:19.2039 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 2 department(s) from the database.
+27 |2026-06-05 12:49:19.2039 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=2
+27 |2026-06-05 12:49:19.2039 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+29 |2026-06-05 12:49:45.0068 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+29 |2026-06-05 12:49:45.0068 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 2 department(s) from the database.
+29 |2026-06-05 12:49:45.0068 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=2
+29 |2026-06-05 12:49:45.0068 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+25 |2026-06-05 12:50:34.2845 |DEBUG |Service Layer |Service_Layer.DepartmentService.AddDepartment |AUDIT | Action=AddDepartment    | Name=Human Resource
+25 |2026-06-05 12:50:34.2845 |INFO |Data Layer |Data_Layer.DepartmentDB.AddDepartment |Successfully inserted department. New ID: 3
+25 |2026-06-05 12:50:34.3003 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+25 |2026-06-05 12:50:34.3003 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 3 department(s) from the database.
+25 |2026-06-05 12:50:34.3003 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=3
+25 |2026-06-05 12:50:34.3003 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+6 |2026-06-05 12:52:21.0738 |DEBUG |Service Layer |Service_Layer.DepartmentService.AddDepartment |AUDIT | Action=AddDepartment    | Name=Payroll
+6 |2026-06-05 12:52:21.0825 |INFO |Data Layer |Data_Layer.DepartmentDB.AddDepartment |Successfully inserted department. New ID: 4
+28 |2026-06-05 12:52:21.0825 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+28 |2026-06-05 12:52:21.0825 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 4 department(s) from the database.
+28 |2026-06-05 12:52:21.0825 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=4
+28 |2026-06-05 12:52:21.0825 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+3 |2026-06-05 12:52:50.3226 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+3 |2026-06-05 12:52:50.3226 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 4 department(s) from the database.
+3 |2026-06-05 12:52:50.3226 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=4
+3 |2026-06-05 12:52:50.3226 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+3 |2026-06-05 12:53:12.5414 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+3 |2026-06-05 12:53:12.5414 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 4 department(s) from the database.
+3 |2026-06-05 12:53:12.5414 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=4
+3 |2026-06-05 12:53:12.5414 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+13 |2026-06-05 12:53:24.4026 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+13 |2026-06-05 12:53:24.4026 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 4 department(s) from the database.
+13 |2026-06-05 12:53:24.4026 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=4
+13 |2026-06-05 12:53:24.4026 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+13 |2026-06-05 12:53:52.5543 |DEBUG |Service Layer |Service_Layer.DepartmentService.AddDepartment |AUDIT | Action=AddDepartment    | Name=Attendance
+13 |2026-06-05 12:53:52.5543 |INFO |Data Layer |Data_Layer.DepartmentDB.AddDepartment |Successfully inserted department. New ID: 5
+18 |2026-06-05 12:53:52.5685 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+18 |2026-06-05 12:53:52.5685 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 5 department(s) from the database.
+18 |2026-06-05 12:53:52.5685 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=5
+18 |2026-06-05 12:53:52.5685 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+13 |2026-06-05 12:54:10.3733 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 5 department(s) from the database.
+13 |2026-06-05 12:54:10.3733 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=5
+20 |2026-06-05 12:54:18.0748 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |Calling list on get method
+20 |2026-06-05 12:54:18.0748 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.GetAllEmployees |Fetched all employee records.
+20 |2026-06-05 12:54:18.0748 |DEBUG |Data Layer |Data_Layer.EmployeeDB.GetAllEmployees |Retrieved 2 employee(s) from the database.
+20 |2026-06-05 12:54:18.0748 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |List page On Get method executed
+8 |2026-06-05 12:54:22.5399 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+8 |2026-06-05 12:54:22.5399 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 5 department(s) from the database.
+8 |2026-06-05 12:54:22.5399 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=5
+8 |2026-06-05 12:54:22.5399 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+3 |2026-06-05 12:54:30.1960 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+3 |2026-06-05 12:54:30.1960 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+19 |2026-06-05 12:55:17.1482 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+19 |2026-06-05 12:55:17.1482 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+19 |2026-06-05 12:55:56.7796 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+19 |2026-06-05 12:55:56.7796 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+20 |2026-06-05 12:56:43.0624 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+20 |2026-06-05 12:56:43.0634 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+24 |2026-06-05 12:57:20.6799 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+24 |2026-06-05 12:57:20.6799 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+6 |2026-06-05 12:57:48.5109 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+6 |2026-06-05 12:57:48.5109 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+3 |2026-06-05 12:58:26.8871 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 5 department(s) from the database.
+3 |2026-06-05 12:58:26.8871 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=5
+24 |2026-06-05 12:58:31.4173 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 5 department(s) from the database.
+24 |2026-06-05 12:58:31.4173 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=5
+12 |2026-06-05 12:58:33.9955 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |Calling list on get method
+12 |2026-06-05 12:58:33.9955 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.GetAllEmployees |Fetched all employee records.
+12 |2026-06-05 12:58:33.9955 |DEBUG |Data Layer |Data_Layer.EmployeeDB.GetAllEmployees |Retrieved 2 employee(s) from the database.
+12 |2026-06-05 12:58:33.9955 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |List page On Get method executed
+25 |2026-06-05 12:58:40.0478 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+25 |2026-06-05 12:58:40.0501 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+25 |2026-06-05 12:58:46.1960 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+25 |2026-06-05 12:58:46.1960 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+27 |2026-06-05 12:59:06.0654 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Calling leave category list on get method
+27 |2026-06-05 12:59:06.0654 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 0 leave category(s).
+27 |2026-06-05 12:59:06.0654 |DEBUG |Service Layer |Service_Layer.LeaveService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=0
+27 |2026-06-05 12:59:06.0654 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Leave category list page On Get method executed
+9 |2026-06-05 13:09:21.0303 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+9 |2026-06-05 13:09:21.0605 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+9 |2026-06-05 13:09:53.2702 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Calling designation list on get method
+9 |2026-06-05 13:09:53.2702 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DesignationListModel.OnGet |Designation list page On Get method executed
+19 |2026-06-05 13:09:58.0736 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Calling leave category list on get method
+19 |2026-06-05 13:09:58.0736 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 0 leave category(s).
+19 |2026-06-05 13:09:58.0736 |DEBUG |Service Layer |Service_Layer.LeaveService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=0
+19 |2026-06-05 13:09:58.0736 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Leave category list page On Get method executed

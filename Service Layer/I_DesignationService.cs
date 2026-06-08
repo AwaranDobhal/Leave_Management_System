@@ -6,6 +6,7 @@ namespace Service_Layer
     public interface IDesignationService
     {
         OperationResult AddDesignation(Designation designation);
+        bool IsDesignationExists(string designationName);
         List<Designation> GetAllDesignations();
         Designation GetDesignationById(int id);
         OperationResult DeleteDesignation(int id);

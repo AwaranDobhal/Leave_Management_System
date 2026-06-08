@@ -9,7 +9,8 @@
       "LeaveManagementPortal/1.0.0": {
         "dependencies": {
           "EnterpriseLibrary.Data.NetCore": "6.3.2",
-          "MySql.Data": "9.6.0",
+          "Microsoft.EntityFrameworkCore": "10.0.8",
+          "MySql.Data": "9.7.0",
           "NLog": "6.1.2",
           "System.Data.SqlClient": "4.9.1"
         },
@@ -89,7 +90,26 @@
           }
         }
       },
-      "MySql.Data/9.6.0": {
+      "Microsoft.EntityFrameworkCore/10.0.8": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Abstractions": "10.0.8"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {
+            "assemblyVersion": "10.0.8.0",
+            "fileVersion": "10.0.826.23019"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Abstractions/10.0.8": {
+        "runtime": {
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
+            "assemblyVersion": "10.0.8.0",
+            "fileVersion": "10.0.826.23019"
+          }
+        }
+      },
+      "MySql.Data/9.7.0": {
         "dependencies": {
           "BouncyCastle.Cryptography": "2.6.2",
           "Google.Protobuf": "3.32.0",
@@ -100,8 +120,8 @@
         },
         "runtime": {
           "lib/net10.0/MySql.Data.dll": {
-            "assemblyVersion": "9.6.0.0",
-            "fileVersion": "9.6.0.0"
+            "assemblyVersion": "9.7.0.0",
+            "fileVersion": "9.7.0.0"
           }
         },
         "runtimeTargets": {
@@ -349,7 +369,7 @@
       },
       "Core Layer/1.0.0": {
         "dependencies": {
-          "MySql.Data": "9.6.0"
+          "MySql.Data": "9.7.0"
         },
         "runtime": {
           "Core Layer.dll": {
@@ -361,8 +381,11 @@
       "Data Layer/1.0.0": {
         "dependencies": {
           "Core Layer": "1.0.0",
-          "MySql.Data": "9.6.0",
-          "NLog": "6.1.2"
+          "EnterpriseLibrary.Data.NetCore": "6.3.2",
+          "Microsoft.EntityFrameworkCore": "10.0.8",
+          "MySql.Data": "9.7.0",
+          "NLog": "6.1.2",
+          "System.Data.SqlClient": "4.9.1"
         },
         "runtime": {
           "Data Layer.dll": {
@@ -375,7 +398,6 @@
         "dependencies": {
           "Core Layer": "1.0.0",
           "Data Layer": "1.0.0",
-          "MySql.Data": "9.6.0",
           "NLog": "6.1.2"
         },
         "runtime": {
@@ -442,12 +464,26 @@
       "path": "k4os.hash.xxhash/1.0.8",
       "hashPath": "k4os.hash.xxhash.1.0.8.nupkg.sha512"
     },
-    "MySql.Data/9.6.0": {
+    "Microsoft.EntityFrameworkCore/10.0.8": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-jjCXNBxLLQHBcyYyOP4yp5jqljStH2qGFXXg3jBMdwYQk9ihpLH9BXoMyc/J3421pENBDjCf/eGi9Ow0Ib7LUA==",
-      "path": "mysql.data/9.6.0",
-      "hashPath": "mysql.data.9.6.0.nupkg.sha512"
+      "sha512": "sha512-EJx+fIBMgBlgD+ublKCn+GTOJkw3UqV7xOjYWBRVdUYyIm8UfvAsmSOPFiIInsWTHyMEYUJ9gCJY1jwX+6UB7w==",
+      "path": "microsoft.entityframeworkcore/10.0.8",
+      "hashPath": "microsoft.entityframeworkcore.10.0.8.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore.Abstractions/10.0.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-jbKDXWPZQhuPHygMnwzNOqxBADVcpRVytcKYZsA++QqhPkpF93Ta8o5mbJQGrARSjlkr9WtOaADV97EDMOZ7DA==",
+      "path": "microsoft.entityframeworkcore.abstractions/10.0.8",
+      "hashPath": "microsoft.entityframeworkcore.abstractions.10.0.8.nupkg.sha512"
+    },
+    "MySql.Data/9.7.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-yJRZnwqOaKd7DXdbim2/gznKnt4kJEYUe/+PdbopY0WC+2UPcYGOtuSrHrBOAoKEpO66p5TGwlP4hQ233SBAKA==",
+      "path": "mysql.data/9.7.0",
+      "hashPath": "mysql.data.9.7.0.nupkg.sha512"
     },
     "NLog/6.1.2": {
       "type": "package",

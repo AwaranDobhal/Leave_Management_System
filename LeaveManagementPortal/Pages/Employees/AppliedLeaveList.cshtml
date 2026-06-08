@@ -54,7 +54,8 @@
                 <td>
                     @if (!string.IsNullOrEmpty(item.DocumentPath))
                     {
-                        <a href="~/LeaveDocuments/@item.DocumentPath" target="_blank" class="btn btn-sm btn-outline-info">View</a>
+                        <a href="/Employees/AppliedLeaveList?handler=Download&fileName=@item.DocumentPath" target="_blank" class="btn btn-sm btn-outline-info">
+                            <i class="bi bi-download me-1"></i> View</a>
                     }
                     else
                     {

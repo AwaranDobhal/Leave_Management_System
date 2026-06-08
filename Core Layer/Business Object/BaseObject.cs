@@ -16,7 +16,7 @@ namespace Core_Layer.Business_Object
         public DateTime UpdatedOnUTC { get; set; }
 
         public BaseObject() { }
-        public BaseObject(MySqlDataReader reader) 
+        public BaseObject(IDataReader reader) 
         {
             Id = DBNull.Value != reader["Id"] ? (int)reader["Id"] : default(int);
             CreatedBy = DBNull.Value != reader["CreatedBy"] ? (string)reader["CreatedBy"] : default(string);

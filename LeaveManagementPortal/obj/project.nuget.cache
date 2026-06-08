@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "V1XkI6VqWKw=",
+  "dgSpecHash": "TVGq0RT+K2Q=",
   "success": true,
-  "projectFilePath": "E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\LeaveManagementPortal.csproj",
+  "projectFilePath": "E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\LeaveManagementPortal.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\awara\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\awara\\.nuget\\packages\\enterpriselibrary.common.netcore\\6.3.0\\enterpriselibrary.common.netcore.6.3.0.nupkg.sha512",
@@ -11,8 +11,11 @@
     "C:\\Users\\awara\\.nuget\\packages\\k4os.compression.lz4\\1.3.8\\k4os.compression.lz4.1.3.8.nupkg.sha512",
     "C:\\Users\\awara\\.nuget\\packages\\k4os.compression.lz4.streams\\1.3.8\\k4os.compression.lz4.streams.1.3.8.nupkg.sha512",
     "C:\\Users\\awara\\.nuget\\packages\\k4os.hash.xxhash\\1.0.8\\k4os.hash.xxhash.1.0.8.nupkg.sha512",
+    "C:\\Users\\awara\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.8\\microsoft.entityframeworkcore.10.0.8.nupkg.sha512",
+    "C:\\Users\\awara\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.8\\microsoft.entityframeworkcore.abstractions.10.0.8.nupkg.sha512",
+    "C:\\Users\\awara\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.8\\microsoft.entityframeworkcore.analyzers.10.0.8.nupkg.sha512",
     "C:\\Users\\awara\\.nuget\\packages\\microsoft.netcore.platforms\\3.0.0-preview6.19303.8\\microsoft.netcore.platforms.3.0.0-preview6.19303.8.nupkg.sha512",
-    "C:\\Users\\awara\\.nuget\\packages\\mysql.data\\9.6.0\\mysql.data.9.6.0.nupkg.sha512",
+    "C:\\Users\\awara\\.nuget\\packages\\mysql.data\\9.7.0\\mysql.data.9.7.0.nupkg.sha512",
     "C:\\Users\\awara\\.nuget\\packages\\nlog\\6.1.2\\nlog.6.1.2.nupkg.sha512",
     "C:\\Users\\awara\\.nuget\\packages\\oracle.manageddataaccess.core\\2.18.3\\oracle.manageddataaccess.core.2.18.3.nupkg.sha512",
     "C:\\Users\\awara\\.nuget\\packages\\runtime.native.system.data.sqlclient.sni\\4.4.0\\runtime.native.system.data.sqlclient.sni.4.4.0.nupkg.sha512",

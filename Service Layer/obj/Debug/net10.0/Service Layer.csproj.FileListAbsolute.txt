@@ -16,3 +16,22 @@ E:\Visual Studio\C# Programming\Service Layer\obj\Debug\net10.0\Service Layer.dl
 E:\Visual Studio\C# Programming\Service Layer\obj\Debug\net10.0\refint\Service Layer.dll
 E:\Visual Studio\C# Programming\Service Layer\obj\Debug\net10.0\Service Layer.pdb
 E:\Visual Studio\C# Programming\Service Layer\obj\Debug\net10.0\ref\Service Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\bin\Debug\net10.0\nlog.config
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\bin\Debug\net10.0\Service Layer.deps.json
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\bin\Debug\net10.0\Service Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\bin\Debug\net10.0\Service Layer.pdb
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\bin\Debug\net10.0\Core Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\bin\Debug\net10.0\Data Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\bin\Debug\net10.0\Core Layer.pdb
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\bin\Debug\net10.0\Data Layer.pdb
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service Layer.csproj.AssemblyReference.cache
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service Layer.GeneratedMSBuildEditorConfig.editorconfig
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service Layer.AssemblyInfoInputs.cache
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service Layer.AssemblyInfo.cs
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service Layer.csproj.CoreCompileInputs.cache
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service Layer.sourcelink.json
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service .3A89A60B.Up2Date
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\refint\Service Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\Service Layer.pdb
+E:\Microsoft Visual Studio\Leave Management System\Service Layer\obj\Debug\net10.0\ref\Service Layer.dll

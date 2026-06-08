@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
       "BouncyCastle.Cryptography/2.6.2": {
@@ -71,7 +71,7 @@
           }
         }
       },
-      "MySql.Data/9.6.0": {
+      "MySql.Data/9.7.0": {
         "type": "package",
         "dependencies": {
           "BouncyCastle.Cryptography": "2.6.2",
@@ -332,10 +332,10 @@
         "lib/netstandard2.1/K4os.Hash.xxHash.xml"
       ]
     },
-    "MySql.Data/9.6.0": {
-      "sha512": "jjCXNBxLLQHBcyYyOP4yp5jqljStH2qGFXXg3jBMdwYQk9ihpLH9BXoMyc/J3421pENBDjCf/eGi9Ow0Ib7LUA==",
+    "MySql.Data/9.7.0": {
+      "sha512": "yJRZnwqOaKd7DXdbim2/gznKnt4kJEYUe/+PdbopY0WC+2UPcYGOtuSrHrBOAoKEpO66p5TGwlP4hQ233SBAKA==",
       "type": "package",
-      "path": "mysql.data/9.6.0",
+      "path": "mysql.data/9.7.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -357,7 +357,7 @@
         "lib/netstandard2.1/MySql.Data.dll",
         "lib/netstandard2.1/MySql.Data.xml",
         "logo-mysql-170x115.png",
-        "mysql.data.9.6.0.nupkg.sha512",
+        "mysql.data.9.7.0.nupkg.sha512",
         "mysql.data.nuspec",
         "runtimes/win-x64/native/comerr64.dll",
         "runtimes/win-x64/native/gssapi64.dll",
@@ -550,24 +550,24 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "MySql.Data >= 9.6.0"
+      "MySql.Data >= 9.7.0"
     ]
   },
   "packageFolders": {
     "C:\\Users\\awara\\.nuget\\packages\\": {},
-    "C:\\Visual Studio\\Shared\\NuGetPackages": {}
+    "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj",
+      "projectUniqueName": "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj",
       "projectName": "Core Layer",
-      "projectPath": "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj",
+      "projectPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj",
       "packagesPath": "C:\\Users\\awara\\.nuget\\packages\\",
-      "outputPath": "E:\\Visual Studio\\C# Programming\\Core Layer\\obj\\",
+      "outputPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Visual Studio\\Shared\\NuGetPackages"
+        "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
         "C:\\Users\\awara\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -598,7 +598,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.200"
+      "SdkAnalysisLevel": "10.0.300"
     },
     "frameworks": {
       "net10.0": {
@@ -607,7 +607,7 @@
         "dependencies": {
           "MySql.Data": {
             "target": "Package",
-            "version": "[9.6.0, )"
+            "version": "[9.7.0, )"
           }
         },
         "imports": [
@@ -626,7 +626,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

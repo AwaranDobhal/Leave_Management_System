@@ -1,100 +1,106 @@
 ﻿using Core_Layer.Business_Object;
-using MySql.Data.MySqlClient;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 
 namespace Data_Layer
 {
     public class ApplyOnDutyDB
     {
-        private readonly I_DatabaseConnection dbConnection;
+        private readonly Database db;
 
-        public ApplyOnDutyDB(I_DatabaseConnection dbProvider)
+        public ApplyOnDutyDB()
         {
-            dbConnection = dbProvider;
+            db = DatabaseFactory.CreateDatabase("Local");
         }
+
+        // ==================== ADD ====================
 
         public void SubmitApplyOnDuty(ApplyOnDuty application)
         {
             try
             {
-                using (MySqlConnection conn = dbConnection.CreateConnection())
-                {
-                    conn.Open();
-                    string query = @"INSERT INTO ApplyOnDuty(EmployeeName, StartDate, EndDate, Duration, Reason, Status, DocumentPath, CreatedBy, UpdatedBy, IPAddress, CreatedOnUTC, UpdatedOnUTC)
-                                   VALUES(@EmployeeName, @StartDate, @EndDate, @Duration, @Reason, @Status, @DocumentPath, @CreatedBy, @UpdatedBy, @IPAddress, @CreatedOnUTC, @UpdatedOnUTC);
-                                   SELECT LAST_INSERT_ID();";
+                string query = "INSERT INTO ApplyOnDuty(EmployeeName, StartDate, EndDate, Duration, Reason, Status, DocumentPath, CreatedBy, " +
+                                "UpdatedBy, IPAddress, CreatedOnUTC, UpdatedOnUTC) VALUES(@EmployeeName, @StartDate, @EndDate, @Duration, @Reason," +
+                                "@Status, @DocumentPath, @CreatedBy, @UpdatedBy, @IPAddress, @CreatedOnUTC, @UpdatedOnUTC); SELECT LAST_INSERT_ID();";
 
-                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@EmployeeName", application.EmployeeName);
-                        cmd.Parameters.AddWithValue("@StartDate", application.StartDate);
-                        cmd.Parameters.AddWithValue("@EndDate", application.EndDate);
-                        cmd.Parameters.AddWithValue("@Duration", application.Duration);
-                        cmd.Parameters.AddWithValue("@Reason", application.Reason);
-                        cmd.Parameters.AddWithValue("@Status", "Pending");
-                        cmd.Parameters.AddWithValue("@DocumentPath", application.DocumentPath ?? (object)DBNull.Value);
-                        cmd.Parameters.AddWithValue("@CreatedBy", application.CreatedBy ?? application.EmployeeName);
-                        cmd.Parameters.AddWithValue("@UpdatedBy", application.UpdatedBy ?? application.EmployeeName);
-                        cmd.Parameters.AddWithValue("@IPAddress", application.IPAddress);
-                        cmd.Parameters.AddWithValue("@CreatedOnUTC", application.CreatedOnUTC == default ? DateTime.UtcNow : application.CreatedOnUTC);
-                        cmd.Parameters.AddWithValue("@UpdatedOnUTC", application.UpdatedOnUTC == default ? DateTime.UtcNow : application.UpdatedOnUTC);
+                DbCommand cmd = db.GetSqlStringCommand(query);
 
-                        application.Id = Convert.ToInt32(cmd.ExecuteScalar());
-                    }
-                }
+                db.AddInParameter(cmd, "@EmployeeName", DbType.String, application.EmployeeName);
+                db.AddInParameter(cmd, "@StartDate", DbType.DateTime, application.StartDate);
+                db.AddInParameter(cmd, "@EndDate", DbType.DateTime, application.EndDate);
+                db.AddInParameter(cmd, "@Duration", DbType.Int32, application.Duration);
+                db.AddInParameter(cmd, "@Reason", DbType.String, application.Reason);
+                db.AddInParameter(cmd, "@Status", DbType.String, "Pending");
+                db.AddInParameter(cmd, "@DocumentPath", DbType.String, application.DocumentPath ?? (object)DBNull.Value);
+                db.AddInParameter(cmd, "@CreatedBy", DbType.String, application.CreatedBy ?? application.EmployeeName);
+                db.AddInParameter(cmd, "@UpdatedBy", DbType.String, application.UpdatedBy ?? application.EmployeeName);
+                db.AddInParameter(cmd, "@IPAddress", DbType.String, application.IPAddress);
+                db.AddInParameter(cmd, "@CreatedOnUTC", DbType.DateTime, application.CreatedOnUTC == default ? DateTime.UtcNow : application.CreatedOnUTC);
+                db.AddInParameter(cmd, "@UpdatedOnUTC", DbType.DateTime, application.UpdatedOnUTC == default ? DateTime.UtcNow : application.UpdatedOnUTC);
+
+                application.Id = Convert.ToInt32(db.ExecuteScalar(cmd));
             }
             catch (Exception)
             {
                 throw;
             }
         }
+
+        // ==================== READ ====================
 
         public List<ApplyOnDuty> GetOnDutyByEmployeeName(string employeeName)
         {
             List<ApplyOnDuty> onDutyList = new List<ApplyOnDuty>();
 
-            using (MySqlConnection conn = dbConnection.CreateConnection())
+            string query = "SELECT * FROM ApplyOnDuty WHERE EmployeeName = @EmployeeName";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@EmployeeName", DbType.String, employeeName);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                string query = @"SELECT * FROM ApplyOnDuty WHERE EmployeeName = @EmployeeName";
-
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@EmployeeName", employeeName);
-
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            onDutyList.Add(new ApplyOnDuty(reader));
-                        }
-                    }
-                }
+                while (reader.Read())
+                    onDutyList.Add(new ApplyOnDuty(reader));
             }
+
             return onDutyList;
         }
+
+        // ==================== DELETE ====================
 
         public void DeleteOnDutyRequest(int id)
         {
             try
             {
-                using (MySqlConnection conn = dbConnection.CreateConnection())
-                {
-                    conn.Open();
-                    string query = "DELETE FROM ApplyOnDuty WHERE Id = @Id;";
+                string query = "DELETE FROM ApplyOnDuty WHERE Id = @Id;";
 
-                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@Id", id);
-                        cmd.ExecuteNonQuery();
-                    }
-                }
+                DbCommand cmd = db.GetSqlStringCommand(query);
+                db.AddInParameter(cmd, "@Id", DbType.Int32, id);
+
+                db.ExecuteNonQuery(cmd);
             }
             catch (Exception)
             {
                 throw;
             }
+        }
+
+        // ==================== CHECK ====================
+
+        public bool CheckIfOnDutyExists(string employeeName, DateTime startDate, DateTime endDate)
+        {
+            string query = "SELECT EXISTS(SELECT 1 FROM ApplyOnDuty WHERE EmployeeName = @EmployeeName AND StartDate <= @EndDate AND" +
+                            "EndDate >= @StartDate)";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@EmployeeName", DbType.String, employeeName);
+            db.AddInParameter(cmd, "@StartDate", DbType.DateTime, startDate.Date);
+            db.AddInParameter(cmd, "@EndDate", DbType.DateTime, endDate.Date);
+
+            return Convert.ToBoolean(db.ExecuteScalar(cmd));
         }
     }
 }

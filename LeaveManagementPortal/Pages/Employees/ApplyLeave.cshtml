@@ -95,4 +95,37 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function calculateDuration() {
+
+            var start = document.getElementById("startDate").value;
+            var end = document.getElementById("endDate").value;
+
+            if (start && end) {
+
+                var startDate = new Date(start);
+                var endDate = new Date(end);
+
+                if (endDate >= startDate) {
+
+                    // difference in days (inclusive)
+                    var diffTime = endDate - startDate;
+                    var diffDays = diffTime / (1000 * 60 * 60 * 24) + 1;
+
+                    document.getElementById("durationInput").value = diffDays;
+
+                } else {
+                    document.getElementById("durationInput").value = "";
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            document.getElementById("startDate").addEventListener("change", calculateDuration);
+            document.getElementById("endDate").addEventListener("change", calculateDuration);
+
+        });
+    </script>
 }

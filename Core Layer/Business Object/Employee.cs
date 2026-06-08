@@ -1,6 +1,7 @@
 ﻿using System;
 using MySql.Data.MySqlClient;
 using Core_Layer.Business_Object;
+using System.Data;
 
 namespace Core_Layer
 {
@@ -17,7 +18,7 @@ namespace Core_Layer
         public string DepartmentName { get; set; }
         public string DepartmentDescription { get; set; }
         public Employee() { }
-        public Employee(MySqlDataReader reader) : base(reader)
+        public Employee(IDataReader reader) : base(reader)
         {
             Name = reader["Name"] != DBNull.Value ? (string)reader["Name"] : default;
             Email = reader["Email"] != DBNull.Value ? (string)reader["Email"] : default;
@@ -32,3 +33,6 @@ namespace Core_Layer
         }
     }
 }
+
+
+

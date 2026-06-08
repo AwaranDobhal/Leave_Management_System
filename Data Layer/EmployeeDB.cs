@@ -1,106 +1,96 @@
-﻿using System;
-using System.Collections.Generic;
-using Core_Layer;
+﻿using Core_Layer;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using MySql.Data.MySqlClient;
 using NLog;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 
 namespace Data_Layer
 {
     public class EmployeeDB
     {
         public static Logger Log = LogManager.GetLogger("Data Layer");
-        private readonly I_DatabaseConnection dbConnection;
 
-        public EmployeeDB(I_DatabaseConnection dbProvider)
+        private readonly Database db;
+
+        public EmployeeDB()
         {
-            this.dbConnection = dbProvider;
+            db = DatabaseFactory.CreateDatabase("Local");
         }
 
-        //Explicit column aliases instead of e.* to avoid PK collision
-        private const string SelectWithJoin = @"SELECT e.Id, e.Name, e.Email, e.Password, e.DateOfBirth, e.Phone, e.Status,
-                                                e.ProfilePicture, e.DepartmentId, e.CreatedBy, e.UpdatedBy, e.CreatedOnUTC,
-                                                  e.UpdatedOnUTC, e.IPAddress, d.Name AS DepartmentName, d.Description AS
-                                                    DepartmentDescription FROM employee e LEFT JOIN department d ON 
-                                                     e.DepartmentId = d.DepartmentId";
+        private const string SelectWithJoin = "SELECT e.Id, e.Name, e.Email, e.Password, e.DateOfBirth, e.Phone, e.Status, e.ProfilePicture," +
+                                                "e.DepartmentId, e.CreatedBy, e.UpdatedBy, e.CreatedOnUTC, e.UpdatedOnUTC, e.IPAddress, " +
+                                                "d.Name AS DepartmentName, d.Description AS DepartmentDescription FROM employee e LEFT JOIN " +
+                                                "department d ON e.DepartmentId = d.DepartmentId";
 
-        
-
-        // ─── Add Employees ──────────────────────────────────────────────────────────────────
+        // ==================== ADD ====================
 
         public void AddEmployee(Employee employee)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = @"INSERT INTO employee(Name, Email, Password, DateOfBirth, Phone, Status,CreatedBy, UpdatedBy,
-                                CreatedOnUTC, UpdatedOnUTC,IPAddress, ProfilePicture, DepartmentId) VALUES(@Name, @Email,
-                                 @Password, @DateOfBirth, @Phone, @Status, @CreatedBy, @UpdatedBy, @CreatedOnUTC, 
-                                    @UpdatedOnUTC, @IPAddress, @ProfilePicture, @DepartmentId); SELECT LAST_INSERT_ID();";
+            string query = "INSERT INTO employee(Name, Email, Password, DateOfBirth, Phone, Status, CreatedBy, UpdatedBy, CreatedOnUTC, " +
+                            "UpdatedOnUTC, IPAddress, ProfilePicture, DepartmentId) VALUES(@Name, @Email, @Password, @DateOfBirth, @Phone, " +
+                            "@Status, @CreatedBy, @UpdatedBy, @CreatedOnUTC, @UpdatedOnUTC, @IPAddress, @ProfilePicture, @DepartmentId); " +
+                            "SELECT LAST_INSERT_ID();";
 
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Id", employee.Id);
-                    cmd.Parameters.AddWithValue("@Name", employee.Name);
-                    cmd.Parameters.AddWithValue("@Email", employee.Email);
-                    cmd.Parameters.AddWithValue("@Password", employee.Password);
-                    cmd.Parameters.AddWithValue("@DateOfBirth", employee.DateOfBirth);
-                    cmd.Parameters.AddWithValue("@Phone", employee.Phone);
-                    cmd.Parameters.AddWithValue("@Status", employee.Status);
-                    cmd.Parameters.AddWithValue("@CreatedBy", employee.CreatedBy);
-                    cmd.Parameters.AddWithValue("@UpdatedBy", employee.UpdatedBy);
-                    cmd.Parameters.AddWithValue("@CreatedOnUTC", employee.CreatedOnUTC);
-                    cmd.Parameters.AddWithValue("@UpdatedOnUTC", employee.UpdatedOnUTC);
-                    cmd.Parameters.AddWithValue("@IPAddress", employee.IPAddress);
-                    cmd.Parameters.AddWithValue("@ProfilePicture", employee.ProfilePicture);
-                    cmd.Parameters.AddWithValue("@DepartmentId", employee.DepartmentId);
-                    employee.Id = Convert.ToInt32(cmd.ExecuteScalar());
-                }
-            }
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            db.AddInParameter(cmd, "@Name", DbType.String, employee.Name);
+            db.AddInParameter(cmd, "@Email", DbType.String, employee.Email);
+            db.AddInParameter(cmd, "@Password", DbType.String, employee.Password);
+            db.AddInParameter(cmd, "@DateOfBirth", DbType.DateTime, employee.DateOfBirth);
+            db.AddInParameter(cmd, "@Phone", DbType.String, employee.Phone);
+            db.AddInParameter(cmd, "@Status", DbType.String, employee.Status);
+            db.AddInParameter(cmd, "@CreatedBy", DbType.String, employee.CreatedBy);
+            db.AddInParameter(cmd, "@UpdatedBy", DbType.String, employee.UpdatedBy);
+            db.AddInParameter(cmd, "@CreatedOnUTC", DbType.DateTime, employee.CreatedOnUTC);
+            db.AddInParameter(cmd, "@UpdatedOnUTC", DbType.DateTime, employee.UpdatedOnUTC);
+            db.AddInParameter(cmd, "@IPAddress", DbType.String, employee.IPAddress);
+            db.AddInParameter(cmd, "@ProfilePicture", DbType.String, employee.ProfilePicture);
+            db.AddInParameter(cmd, "@DepartmentId", DbType.Int32, employee.DepartmentId);
+
+            employee.Id = Convert.ToInt32(db.ExecuteScalar(cmd));
         }
 
-
-
-
-
-        // ─── Read Employees ─────────────────────────────────────────────────────────────────
+        // ==================== READ ====================
 
         public List<Employee> GetAllEmployees()
         {
             List<Employee> employeeList = new List<Employee>();
 
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+            DbCommand cmd = db.GetSqlStringCommand(SelectWithJoin);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                using (MySqlCommand cmd = new MySqlCommand(SelectWithJoin, conn))
-                using (MySqlDataReader reader = cmd.ExecuteReader())
+                while (reader.Read())
                 {
-                    while (reader.Read())
-                        employeeList.Add(new Employee(reader));
+                    employeeList.Add(new Employee(reader));
                 }
             }
 
             Log.Debug($"Retrieved {employeeList.Count} employee(s) from the database.");
+
             return employeeList;
         }
 
         public Employee GetEmployeeById(int id)
         {
-            if (id <= 0) return null;
+            if (id <= 0)
+                return null;
 
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+            string query = SelectWithJoin + " WHERE e.Id = @Id";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            db.AddInParameter(cmd, "@Id", DbType.Int32, id);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                string query = SelectWithJoin + " WHERE e.Id = @Id";
-
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                if (reader.Read())
                 {
-                    cmd.Parameters.AddWithValue("@Id", id);
-
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                            return new Employee(reader);
-                    }
+                    return new Employee(reader);
                 }
             }
 
@@ -109,20 +99,17 @@ namespace Data_Layer
 
         public Employee GetEmployeeByEmail(string email)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+            string query = SelectWithJoin + " WHERE e.Email = @Email";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            db.AddInParameter(cmd, "@Email", DbType.String, email);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                string query = SelectWithJoin + " WHERE e.Email = @Email";
-
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                if (reader.Read())
                 {
-                    cmd.Parameters.AddWithValue("@Email", email);
-
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                            return new Employee(reader);
-                    }
+                    return new Employee(reader);
                 }
             }
 
@@ -131,86 +118,61 @@ namespace Data_Layer
 
         public Employee GetEmployeeByEmailAndPassword(string email, string password)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+            string query = SelectWithJoin + " WHERE e.Email = @Email AND e.Password = @Password";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            db.AddInParameter(cmd, "@Email", DbType.String, email);
+            db.AddInParameter(cmd, "@Password", DbType.String, password);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                string query = SelectWithJoin + " WHERE e.Email = @Email AND e.Password = @Password";
-
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                if (reader.Read())
                 {
-                    cmd.Parameters.AddWithValue("@Email", email);
-                    cmd.Parameters.AddWithValue("@Password", password);
-
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                            return new Employee(reader);
-                    }
+                    return new Employee(reader);
                 }
             }
 
             return null;
         }
 
-
-
-
-
-
-        // ─── Update Employees ────────────────────────────────────────────────────────────────
+        // ==================== UPDATE ====================
 
         public void UpdateEmployee(Employee employee)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = @"UPDATE employee SET Name = @Name, Email = @Email, Password = @Password, 
-                                DateOfBirth = @DateOfBirth, Phone = @Phone, Status = @Status, UpdatedBy = @UpdatedBy, 
-                                 UpdatedOnUTC = @UpdatedOnUTC, IPAddress = @IPAddress, ProfilePicture = @ProfilePicture, 
-                                  DepartmentId = @DepartmentId WHERE Id = @Id";
+            string query = "UPDATE employee SET Name=@Name, Email=@Email, Password=@Password, DateOfBirth=@DateOfBirth, Phone=@Phone, " +
+                            "Status=@Status, UpdatedBy=@UpdatedBy, UpdatedOnUTC=@UpdatedOnUTC, IPAddress=@IPAddress, " +
+                            "ProfilePicture=@ProfilePicture, DepartmentId=@DepartmentId WHERE Id=@Id";
 
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Id", employee.Id);
-                    cmd.Parameters.AddWithValue("@Name", employee.Name);
-                    cmd.Parameters.AddWithValue("@Email", employee.Email);
-                    cmd.Parameters.AddWithValue("@Password", employee.Password);
-                    cmd.Parameters.AddWithValue("@DateOfBirth", employee.DateOfBirth);
-                    cmd.Parameters.AddWithValue("@Phone", employee.Phone);
-                    cmd.Parameters.AddWithValue("@Status", employee.Status);
-                    cmd.Parameters.AddWithValue("@CreatedBy", employee.CreatedBy);
-                    cmd.Parameters.AddWithValue("@UpdatedBy", employee.UpdatedBy);
-                    cmd.Parameters.AddWithValue("@CreatedOnUTC", employee.CreatedOnUTC);
-                    cmd.Parameters.AddWithValue("@UpdatedOnUTC", employee.UpdatedOnUTC);
-                    cmd.Parameters.AddWithValue("@IPAddress", employee.IPAddress);
-                    cmd.Parameters.AddWithValue("@ProfilePicture", employee.ProfilePicture);
-                    cmd.Parameters.AddWithValue("@DepartmentId", employee.DepartmentId);
-                    cmd.ExecuteNonQuery();
-                }
-            }
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            db.AddInParameter(cmd, "@Id", DbType.Int32, employee.Id);
+            db.AddInParameter(cmd, "@Name", DbType.String, employee.Name);
+            db.AddInParameter(cmd, "@Email", DbType.String, employee.Email);
+            db.AddInParameter(cmd, "@Password", DbType.String, employee.Password);
+            db.AddInParameter(cmd, "@DateOfBirth", DbType.DateTime, employee.DateOfBirth);
+            db.AddInParameter(cmd, "@Phone", DbType.String, employee.Phone);
+            db.AddInParameter(cmd, "@Status", DbType.String, employee.Status);
+            db.AddInParameter(cmd, "@UpdatedBy", DbType.String, employee.UpdatedBy);
+            db.AddInParameter(cmd, "@UpdatedOnUTC", DbType.DateTime, employee.UpdatedOnUTC);
+            db.AddInParameter(cmd, "@IPAddress", DbType.String, employee.IPAddress);
+            db.AddInParameter(cmd, "@ProfilePicture", DbType.String, employee.ProfilePicture);
+            db.AddInParameter(cmd, "@DepartmentId", DbType.Int32, employee.DepartmentId);
+
+            db.ExecuteNonQuery(cmd);
         }
 
-
-
-
-
-
-
-        // ─── Delete Employees ────────────────────────────────────────────────────────────────
+        // ==================== DELETE ====================
 
         public void DeleteEmployee(int id)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = "DELETE FROM employee WHERE Id = @Id";
+            string query = "DELETE FROM employee WHERE Id=@Id";
 
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Id", id);
-                    cmd.ExecuteNonQuery();
-                }
-            }
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            db.AddInParameter(cmd, "@Id", DbType.Int32, id);
+
+            db.ExecuteNonQuery(cmd);
         }
     }
 }

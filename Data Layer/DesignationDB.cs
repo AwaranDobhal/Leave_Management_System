@@ -1,136 +1,138 @@
-﻿using System;
-using System.Collections.Generic;
-using Core_Layer;
-using MySql.Data.MySqlClient;
+﻿using Core_Layer;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using NLog;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 
 namespace Data_Layer
 {
     public class DesignationDB
     {
         public static Logger Log = LogManager.GetLogger("Data Layer");
-        private readonly I_DatabaseConnection dbConnection;
+        private readonly Database db;
 
-        public DesignationDB(I_DatabaseConnection dbProvider)
+        public DesignationDB()
         {
-            this.dbConnection = dbProvider;
+            db = DatabaseFactory.CreateDatabase("Local");
         }
 
         private const string SelectColumns = "DesignationId AS Id, Name, Description, CreatedBy, UpdatedBy, CreatedOnUTC, UpdatedOnUTC, IPAddress";
 
+        // ==================== ADD ====================
+
         public void AddDesignation(Designation designation)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = @"INSERT INTO designation (Name, Description, CreatedBy, UpdatedBy, CreatedOnUTC, UpdatedOnUTC, IPAddress)
-                                 VALUES (@Name, @Description, @CreatedBy, @UpdatedBy, @CreatedOnUTC, @UpdatedOnUTC, @IPAddress);
-                                 SELECT LAST_INSERT_ID();";
+            string query = "INSERT INTO designation(Name, Description, CreatedBy, UpdatedBy, CreatedOnUTC, UpdatedOnUTC, IPAddress) " +
+                            "VALUES(@Name, @Description, @CreatedBy, @UpdatedBy, @CreatedOnUTC, @UpdatedOnUTC, @IPAddress); " +
+                            "SELECT LAST_INSERT_ID();";
 
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Name", designation.Name);
-                    cmd.Parameters.AddWithValue("@Description", designation.Description);
-                    cmd.Parameters.AddWithValue("@CreatedBy", designation.CreatedBy);
-                    cmd.Parameters.AddWithValue("@UpdatedBy", designation.UpdatedBy);
-                    cmd.Parameters.AddWithValue("@CreatedOnUTC", designation.CreatedOnUTC);
-                    cmd.Parameters.AddWithValue("@UpdatedOnUTC", designation.UpdatedOnUTC);
-                    cmd.Parameters.AddWithValue("@IPAddress", designation.IPAddress);
+            DbCommand cmd = db.GetSqlStringCommand(query);
 
-                    designation.Id = Convert.ToInt32(cmd.ExecuteScalar());
-                }
-            }
+            db.AddInParameter(cmd, "@Name", DbType.String, designation.Name);
+            db.AddInParameter(cmd, "@Description", DbType.String, designation.Description);
+            db.AddInParameter(cmd, "@CreatedBy", DbType.String, designation.CreatedBy);
+            db.AddInParameter(cmd, "@UpdatedBy", DbType.String, designation.UpdatedBy);
+            db.AddInParameter(cmd, "@CreatedOnUTC", DbType.DateTime, designation.CreatedOnUTC);
+            db.AddInParameter(cmd, "@UpdatedOnUTC", DbType.DateTime, designation.UpdatedOnUTC);
+            db.AddInParameter(cmd, "@IPAddress", DbType.String, designation.IPAddress);
+
+            designation.Id = Convert.ToInt32(db.ExecuteScalar(cmd));
         }
 
-        public void UpdateDesignation(Designation designation)
-        {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = @"UPDATE designation SET Name = @Name, Description = @Description, UpdatedBy = @UpdatedBy, 
-                                UpdatedOnUTC = @UpdatedOnUTC, IPAddress = @IPAddress WHERE DesignationId = @Id";
-
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Id", designation.Id);
-                    cmd.Parameters.AddWithValue("@Name", designation.Name);
-                    cmd.Parameters.AddWithValue("@Description", designation.Description);
-                    cmd.Parameters.AddWithValue("@UpdatedBy", designation.UpdatedBy);
-                    cmd.Parameters.AddWithValue("@UpdatedOnUTC", designation.UpdatedOnUTC);
-                    cmd.Parameters.AddWithValue("@IPAddress", designation.IPAddress ?? (object)DBNull.Value);
-
-                    cmd.ExecuteNonQuery();
-                }
-            }
-        }
+        // ==================== READ ====================
 
         public List<Designation> GetAllDesignations()
         {
             List<Designation> designationList = new List<Designation>();
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+
+            string query = $"SELECT {SelectColumns} FROM designation";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                string query = $"SELECT {SelectColumns} FROM designation";
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                using (MySqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        designationList.Add(new Designation(reader));
-                    }
-                }
+                while (reader.Read())
+                    designationList.Add(new Designation(reader));
             }
+
             return designationList;
         }
 
         public Designation GetDesignationByName(string name)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+            string query = $"SELECT {SelectColumns} FROM designation WHERE Name = @Name";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@Name", DbType.String, name);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                string query = $"SELECT {SelectColumns} FROM designation WHERE Name = @Name";
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Name", name);
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read()) return new Designation(reader);
-                    }
-                }
+                if (reader.Read())
+                    return new Designation(reader);
             }
+
             return null;
         }
 
         public Designation GetDesignationById(int id)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
+            string query = $"SELECT {SelectColumns} FROM designation WHERE DesignationId = @Id";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@Id", DbType.Int32, id);
+
+            using (IDataReader reader = db.ExecuteReader(cmd))
             {
-                conn.Open();
-                string query = $"SELECT {SelectColumns} FROM designation WHERE DesignationId = @Id";
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Id", id);
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read()) return new Designation(reader);
-                    }
-                }
+                if (reader.Read())
+                    return new Designation(reader);
             }
+
             return null;
         }
 
+        // ==================== UPDATE ====================
+
+        public void UpdateDesignation(Designation designation)
+        {
+            string query = "UPDATE designation SET Name=@Name, Description=@Description, UpdatedBy=@UpdatedBy, UpdatedOnUTC=@UpdatedOnUTC, " +
+                             "IPAddress=@IPAddress WHERE DesignationId=@Id";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+
+            db.AddInParameter(cmd, "@Id", DbType.Int32, designation.Id);
+            db.AddInParameter(cmd, "@Name", DbType.String, designation.Name);
+            db.AddInParameter(cmd, "@Description", DbType.String, designation.Description);
+            db.AddInParameter(cmd, "@UpdatedBy", DbType.String, designation.UpdatedBy);
+            db.AddInParameter(cmd, "@UpdatedOnUTC", DbType.DateTime, designation.UpdatedOnUTC);
+            db.AddInParameter(cmd, "@IPAddress", DbType.String, designation.IPAddress ?? (object)DBNull.Value);
+
+            db.ExecuteNonQuery(cmd);
+        }
+
+        // ==================== DELETE ====================
+
         public void DeleteDesignation(int id)
         {
-            using (MySqlConnection conn = this.dbConnection.CreateConnection())
-            {
-                conn.Open();
-                string query = "DELETE FROM designation WHERE DesignationId = @Id";
-                using (MySqlCommand cmd = new MySqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Id", id);
-                    cmd.ExecuteNonQuery();
-                }
-            }
+            string query = "DELETE FROM designation WHERE DesignationId=@Id";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@Id", DbType.Int32, id);
+
+            db.ExecuteNonQuery(cmd);
+        }
+
+        // ==================== CHECK ====================
+
+        public bool IsDesignationExists(string designationName)
+        {
+            string query = "SELECT COUNT(*) FROM designation WHERE Name = @Name";
+
+            DbCommand cmd = db.GetSqlStringCommand(query);
+            db.AddInParameter(cmd, "@Name", DbType.String, designationName);
+
+            return Convert.ToInt32(db.ExecuteScalar(cmd)) > 0;
         }
     }
 }

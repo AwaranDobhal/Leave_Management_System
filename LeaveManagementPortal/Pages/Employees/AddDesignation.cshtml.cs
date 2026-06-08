@@ -35,6 +35,13 @@ namespace LeaveManagementPortal.Pages.Employees
                 return Page();
             }
 
+            bool isDuplicate = designationService.IsDesignationExists(Designation.Name);
+            if (isDuplicate)
+            {
+                ModelState.AddModelError(string.Empty, "Designation already exists.");
+                return Page();
+            }
+
             string userIp = HttpContext.Connection.RemoteIpAddress?.ToString();
             Designation.IPAddress = string.IsNullOrWhiteSpace(userIp) ? "127.0.0.1" : userIp;
 

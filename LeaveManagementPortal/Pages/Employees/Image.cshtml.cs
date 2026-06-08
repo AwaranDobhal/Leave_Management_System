@@ -9,7 +9,7 @@ namespace LeaveManagementPortal.Pages.Employees
         {
             if(!string.IsNullOrEmpty(fileName))
             {
-                string path = $"E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\ProfilePicture\\{fileName}"; ;
+                string path = $"E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\ProfilePicture\\{fileName}"; ;
                 return File(System.IO.File.ReadAllBytes(path), "image/jpeg");
             }
             else 

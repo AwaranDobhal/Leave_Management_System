@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "E:\\Visual Studio\\C# Programming\\Data Layer\\Data Layer.csproj": {}
+    "E:\\Microsoft Visual Studio\\Leave Management System\\Data Layer\\Data Layer.csproj": {}
   },
   "projects": {
-    "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj": {
+    "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj",
+        "projectUniqueName": "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj",
         "projectName": "Core Layer",
-        "projectPath": "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj",
+        "projectPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj",
         "packagesPath": "C:\\Users\\awara\\.nuget\\packages\\",
-        "outputPath": "E:\\Visual Studio\\C# Programming\\Core Layer\\obj\\",
+        "outputPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Visual Studio\\Shared\\NuGetPackages"
+          "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
           "C:\\Users\\awara\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -45,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.200"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -54,7 +54,7 @@
           "dependencies": {
             "MySql.Data": {
               "target": "Package",
-              "version": "[9.6.0, )"
+              "version": "[9.7.0, )"
             }
           },
           "imports": [
@@ -73,7 +73,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -351,17 +351,17 @@
         }
       }
     },
-    "E:\\Visual Studio\\C# Programming\\Data Layer\\Data Layer.csproj": {
+    "E:\\Microsoft Visual Studio\\Leave Management System\\Data Layer\\Data Layer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\Visual Studio\\C# Programming\\Data Layer\\Data Layer.csproj",
+        "projectUniqueName": "E:\\Microsoft Visual Studio\\Leave Management System\\Data Layer\\Data Layer.csproj",
         "projectName": "Data Layer",
-        "projectPath": "E:\\Visual Studio\\C# Programming\\Data Layer\\Data Layer.csproj",
+        "projectPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Data Layer\\Data Layer.csproj",
         "packagesPath": "C:\\Users\\awara\\.nuget\\packages\\",
-        "outputPath": "E:\\Visual Studio\\C# Programming\\Data Layer\\obj\\",
+        "outputPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Data Layer\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Visual Studio\\Shared\\NuGetPackages"
+          "E:\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
           "C:\\Users\\awara\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -380,8 +380,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj": {
-                "projectPath": "E:\\Visual Studio\\C# Programming\\Core Layer\\Core Layer.csproj"
+              "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj": {
+                "projectPath": "E:\\Microsoft Visual Studio\\Leave Management System\\Core Layer\\Core Layer.csproj"
               }
             }
           }
@@ -396,24 +396,36 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.200"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "EnterpriseLibrary.Data.NetCore": {
+              "target": "Package",
+              "version": "[6.3.2, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.8, )"
+            },
             "Microsoft.Extensions.Configuration": {
               "target": "Package",
-              "version": "[10.0.6, )"
+              "version": "[10.0.8, )"
             },
             "MySql.Data": {
               "target": "Package",
-              "version": "[9.6.0, )"
+              "version": "[9.7.0, )"
             },
             "NLog": {
               "target": "Package",
               "version": "[6.1.2, )"
+            },
+            "System.Data.SqlClient": {
+              "target": "Package",
+              "version": "[4.9.1, )"
             }
           },
           "imports": [
@@ -432,7 +444,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

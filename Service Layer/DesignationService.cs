@@ -66,5 +66,10 @@ namespace Service_Layer
             designationDb.DeleteDesignation(id);
             return new OperationResult((int)OperationStatus.Success, "Designation deleted successfully.", null);
         }
+
+        public bool IsDesignationExists(string designationName)
+        {
+            return designationDb.IsDesignationExists(designationName);
+        }
     }
 }

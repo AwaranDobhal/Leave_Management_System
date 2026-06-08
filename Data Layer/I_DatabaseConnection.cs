@@ -4,18 +4,14 @@
 
 //Role: It hides the implementation details from the rest of the application. The application doesn't need to know 
 //    how the connection is made, only that it can get one.
- 
 
-using Data_Layer;
-using MySql.Data.MySqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
+using System.Data.Common;
 
 namespace Data_Layer
 {
     public interface I_DatabaseConnection
     {
-        MySqlConnection CreateConnection();
+        DbConnection CreateConnection();
     }
 }

@@ -13,3 +13,19 @@ E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.dll
 E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\refint\Data Layer.dll
 E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\Data Layer.pdb
 E:\Visual Studio\C# Programming\Data Layer\obj\Debug\net10.0\ref\Data Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\bin\Debug\net10.0\Data Layer.deps.json
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\bin\Debug\net10.0\Data Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\bin\Debug\net10.0\Data Layer.pdb
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\bin\Debug\net10.0\Core Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\bin\Debug\net10.0\Core Layer.pdb
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.csproj.AssemblyReference.cache
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.GeneratedMSBuildEditorConfig.editorconfig
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.AssemblyInfoInputs.cache
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.AssemblyInfo.cs
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.csproj.CoreCompileInputs.cache
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.sourcelink.json
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.csproj.Up2Date
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\refint\Data Layer.dll
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\Data Layer.pdb
+E:\Microsoft Visual Studio\Leave Management System\Data Layer\obj\Debug\net10.0\ref\Data Layer.dll

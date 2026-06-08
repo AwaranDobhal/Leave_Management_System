@@ -58,10 +58,19 @@ namespace LeaveManagementPortal.Pages.Employees
             string currentUser = HttpContext.Session.GetString("Current Employee") ?? "Unknown User";
             OnDutyApplication.EmployeeName = currentUser;
 
+
+            bool isDuplicate = onDutyDb.CheckIfOnDutyExists(currentUser, OnDutyApplication.StartDate, OnDutyApplication.EndDate);
+
+            if (isDuplicate)
+            {
+                ModelState.AddModelError(string.Empty, "You have already applied for On Duty during this period.");
+                return Page();
+            }
+
             if (SupportingDocument != null && SupportingDocument.Length > 0)
             {
                 string uniqueFileName = $"{Guid.NewGuid()}_{SupportingDocument.FileName}";
-                string FilePath = $"E:\\Visual Studio\\C# Programming\\LeaveManagementPortal\\OnDutyDocuments\\{uniqueFileName}";
+                string FilePath = $"E:\\Microsoft Visual Studio\\Leave Management System\\LeaveManagementPortal\\OnDutyDocuments\\{uniqueFileName}";
 
                 using (Stream filestream = new FileStream(FilePath, FileMode.Create, FileAccess.Write))
                 {

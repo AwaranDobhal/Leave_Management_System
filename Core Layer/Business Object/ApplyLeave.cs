@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using MySql.Data.MySqlClient;
 
 namespace Core_Layer.Business_Object
@@ -18,7 +19,7 @@ namespace Core_Layer.Business_Object
 
         public ApplyLeave() { }
 
-        public ApplyLeave(MySqlDataReader reader) : base(reader)
+        public ApplyLeave(IDataReader reader) : base(reader)
         {
             ApplyLeaveId = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : default;
             EmployeeName = reader["EmployeeName"] != DBNull.Value ? (string)reader["EmployeeName"] : default;

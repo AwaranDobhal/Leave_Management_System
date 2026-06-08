@@ -1,0 +1,8 @@
+15 |2026-06-08 20:30:45.3937 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |Calling list on get method
+15 |2026-06-08 20:30:45.4158 |DEBUG |Service Layer |LeaveManagementPortal.Services.EmployeeService.GetAllEmployees |Fetched all employee records.
+15 |2026-06-08 20:30:45.4193 |DEBUG |Data Layer |Data_Layer.EmployeeDB.GetAllEmployees |Retrieved 3 employee(s) from the database.
+15 |2026-06-08 20:30:45.4193 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.EmployeeListModel.OnGet |List page On Get method executed
+14 |2026-06-08 20:30:54.6819 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Calling department list on get method
+14 |2026-06-08 20:30:54.6841 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 5 department(s) from the database.
+14 |2026-06-08 20:30:54.6841 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=5
+14 |2026-06-08 20:30:54.6841 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
