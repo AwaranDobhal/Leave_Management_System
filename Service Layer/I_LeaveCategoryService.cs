@@ -8,7 +8,6 @@ namespace Service_Layer
         List<LeaveCategory> GetAllCategories();
         LeaveCategory GetCategoryById(int id);
         OperationResult AddLeaveCategory(LeaveCategory category);
-        bool IsLeaveCategoryExists(string categoryName);
         OperationResult UpdateLeaveCategory(LeaveCategory category);
         OperationResult DeleteLeaveCategory(int id);
         bool IsDocumentRequired(int categoryId);

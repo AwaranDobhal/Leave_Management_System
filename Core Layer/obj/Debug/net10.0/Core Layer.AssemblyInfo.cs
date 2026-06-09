@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Core Layer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+036f7fe9dce1f238ce67a5ccbcd5f84619448fd4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d2ec7b72856e2309f82cd31dd5550e978e0ca174")]
 [assembly: System.Reflection.AssemblyProductAttribute("Core Layer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Core Layer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

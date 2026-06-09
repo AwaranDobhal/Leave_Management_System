@@ -25,6 +25,12 @@ namespace Service_Layer
                 return new OperationResult((int)OperationStatus.Failure, ServiceConstant.Messages.Database_Not_Initialized_Message, category);
             }
 
+            LeaveCategory existingByName = leaveCategoryDb.GetLeaveCategoryByName(category.Title);
+            if (existingByName != null)
+            {
+                return new OperationResult((int)OperationStatus.Failure, ServiceConstant.Messages.LeaveCategory_Title_Duplicate_Message, category);
+            }
+
             category.CreatedBy = "System";
             category.UpdatedBy = "System";
             category.CreatedOnUTC = DateTime.UtcNow;
@@ -55,6 +61,12 @@ namespace Service_Layer
                 return new OperationResult((int)OperationStatus.Failure, ServiceConstant.Messages.LeaveCategory_Not_Found_Message, null);
             }
 
+            LeaveCategory existingByName = leaveCategoryDb.GetLeaveCategoryByName(category.Title);
+            if (existingByName != null)
+            {
+                return new OperationResult((int)OperationStatus.Failure, ServiceConstant.Messages.LeaveCategory_Title_Duplicate_Message, category);
+            }
+
             category.CreatedBy = existing.CreatedBy;
             category.CreatedOnUTC = existing.CreatedOnUTC;
             category.UpdatedBy = "System";
@@ -75,11 +87,6 @@ namespace Service_Layer
         {
             LeaveCategory category = leaveCategoryDb.GetLeaveCategoryById(categoryId);
             return category?.IsDocumentRequired ?? false;
-        }
-
-        public bool IsLeaveCategoryExists(string categoryName)
-        {
-            return leaveCategoryDb.IsLeaveCategoryExists(categoryName);
         }
     }
 }

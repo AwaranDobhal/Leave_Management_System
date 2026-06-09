@@ -17,7 +17,7 @@
             public const string DepartmentAddedSuccessMessage = "Department added successfully.";
             public const string DepartmentUpdatedSuccessMessage = "Department updated successfully.";
             public const string DepartmentDeletedSuccessMessage = "Department deleted successfully.";
-            public const string Department_Name_Duplicate_Message = "A department with this name already exists.";
+            public const string DepartmentNameDuplicateMessage = "A department with this name already exists.";
             public const string Department_Not_Found_Message = "Department not found in the database.";
             public const string Department_Invalid_Id_Message = "Invalid Department ID.";
 
@@ -26,6 +26,9 @@
             public const string LeaveCategoryDeletedSuccessMessage = "Leave category deleted successfully.";
             public const string LeaveCategory_Not_Found_Message = "Leave category not found in the database.";
             public const string LeaveCategory_Title_Duplicate_Message = "A leave category with this title already exists.";
+
+            public const string LeaveApplied_Duplicate_Message = "A leave with this name already applied.";
+
         }
 
         public static class AuditMessages

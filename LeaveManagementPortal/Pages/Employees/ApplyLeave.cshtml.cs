@@ -1,10 +1,6 @@
-using LeaveManagementPortal.CommonFunctionality;
-using Core_Layer;
 using Core_Layer.Business_Object;
 using Data_Layer;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;

@@ -27,7 +27,7 @@ namespace Service_Layer
             Department existingByName = departmentDb.GetDepartmentByName(department.Name);
             if (existingByName != null)
             {
-                return new OperationResult((int)OperationStatus.Failure, ServiceConstant.Messages.Department_Name_Duplicate_Message, department); 
+                return new OperationResult((int)OperationStatus.Failure, ServiceConstant.Messages.DepartmentNameDuplicateMessage, department); 
             }
 
             department.CreatedBy = "System";

@@ -6,3 +6,4 @@
 14 |2026-06-08 20:30:54.6841 |DEBUG |Data Layer |Data_Layer.DepartmentDB.GetAllDepartments |Retrieved 5 department(s) from the database.
 14 |2026-06-08 20:30:54.6841 |DEBUG |Service Layer |Service_Layer.DepartmentService.GetAllDepartments |AUDIT | Action=GetAllDepartments | RecordCount=5
 14 |2026-06-08 20:30:54.6841 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Employees.DepartmentListModel.OnGet |Department list page On Get method executed
+19 |2026-06-08 21:21:15.8387 |DEBUG |Service Layer |Service_Layer.DepartmentService.AddDepartment |AUDIT | Action=AddDepartment    | Name=Human Resource

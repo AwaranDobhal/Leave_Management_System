@@ -5,7 +5,7 @@ using Service_Layer;
 
 namespace LeaveManagementPortal.Pages.Employees
 {
-    public class AddLeaveCategoryModel : PageModel
+    public class AddLeaveCategoryModel : BaseModel
     {
         private readonly ILeaveService leaveService;
 
@@ -15,7 +15,7 @@ namespace LeaveManagementPortal.Pages.Employees
         }
 
         [BindProperty]
-        public LeaveCategory LeaveCategory { get; set; }
+        public LeaveCategory LeaveCategory { get; set; } = new LeaveCategory();
 
         public IActionResult OnGet()
         {
@@ -35,26 +35,35 @@ namespace LeaveManagementPortal.Pages.Employees
                 return Page();
             }
 
-            bool isDuplicate = leaveService.IsLeaveCategoryExists(LeaveCategory.Title);
+            //bool isDuplicate = leaveService.IsLeaveCategoryExists(LeaveCategory.Title);
 
-            if(isDuplicate)
-            {
-                ModelState.AddModelError(string.Empty, "Leave category already exists.");
-                return Page();
-            }
+            //if(isDuplicate)
+            //{
+            //    ModelState.AddModelError(string.Empty, "Leave category already exists.");
+            //    return Page();
+            //}
 
             string userIp = HttpContext.Connection.RemoteIpAddress?.ToString();
             LeaveCategory.IPAddress = string.IsNullOrWhiteSpace(userIp) ? "127.0.0.1" : userIp;
 
-            OperationResult result = leaveService.AddLeaveCategory(LeaveCategory);
-
-            if (result.Status == (int)OperationStatus.Success)
+            try
             {
-                TempData["success"] = result.Message;
-                return RedirectToPage("/Employees/LeaveCategoryList");
+                OperationResult result = leaveService.AddLeaveCategory(LeaveCategory);
+
+                if (result.Status == (int)OperationStatus.Success)
+                {
+                    Success(result.Message);
+                    return RedirectToPage("/Employees/LeaveCategoryList");
+                }
+
+                ModelState.AddModelError(string.Empty, result.Message);
+                return Page();
             }
-            ModelState.AddModelError(string.Empty, result.Message);
-            return Page();
+            catch (Exception ex)
+            {
+                Error("Something went wrong while adding leave category.");
+                return Page();
+            }
         }
     }
 }

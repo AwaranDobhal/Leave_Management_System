@@ -125,14 +125,25 @@ namespace Data_Layer
 
         // ==================== CHECK ====================
 
-        public bool IsLeaveCategoryExists(string categoryName)
+        public LeaveCategory GetLeaveCategoryByName(string categoryName)
         {
-            string query = "SELECT COUNT(*) FROM leave_category WHERE Title = @Title";
+            string query = "SELECT * FROM leave_category WHERE Title = @Title";
 
             DbCommand cmd = db.GetSqlStringCommand(query);
             db.AddInParameter(cmd, "@Title", DbType.String, categoryName);
 
-            return Convert.ToInt32(db.ExecuteScalar(cmd)) > 0;
+            using (IDataReader reader = db.ExecuteReader(cmd))
+            {
+                if (reader.Read())
+                {
+                    return new LeaveCategory
+                    {
+                        Id = Convert.ToInt32(reader["LeaveCategoryId"]),
+                        Title = reader["Title"].ToString(),
+                    };
+                }
+            }
+            return null;
         }
     }
 }

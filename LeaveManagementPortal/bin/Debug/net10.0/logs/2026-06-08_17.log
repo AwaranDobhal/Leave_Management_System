@@ -1,0 +1,30 @@
+19 |2026-06-08 22:48:56.0635 |DEBUG |Service Layer |Service_Layer.DepartmentService.AddDepartment |AUDIT | Action=AddDepartment    | Name=Human Resource
+19 |2026-06-08 22:52:58.6835 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Calling leave category list on get method
+19 |2026-06-08 22:52:58.7111 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+19 |2026-06-08 22:52:58.7111 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+19 |2026-06-08 22:52:58.7111 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Leave category list page On Get method executed
+8 |2026-06-08 22:53:42.0423 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.AddLeaveCategory |AUDIT | Action=AddLeaveCategory | Title=Sick Leave
+8 |2026-06-08 22:53:42.0926 |INFO |Data Layer |Data_Layer.LeaveCategoryDB.AddLeaveCategory |Added new leave category: Sick Leave (ID: 6)
+19 |2026-06-08 22:53:42.1115 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Calling leave category list on get method
+19 |2026-06-08 22:53:42.1115 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 6 leave category(s).
+19 |2026-06-08 22:53:42.1115 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=6
+19 |2026-06-08 22:53:42.1115 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Leave category list page On Get method executed
+13 |2026-06-08 22:53:51.1694 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.DeleteLeaveCategory |AUDIT | Action=DeleteLeaveCategory | Id=6
+19 |2026-06-08 22:53:51.1694 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Calling leave category list on get method
+19 |2026-06-08 22:53:51.1893 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+19 |2026-06-08 22:53:51.1893 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+19 |2026-06-08 22:53:51.1893 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Leave category list page On Get method executed
+8 |2026-06-08 23:17:20.3015 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Calling leave category list on get method
+8 |2026-06-08 23:17:20.3318 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+8 |2026-06-08 23:17:20.3318 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+8 |2026-06-08 23:17:20.3318 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Leave category list page On Get method executed
+18 |2026-06-08 23:19:44.8739 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.AddLeaveCategory |AUDIT | Action=AddLeaveCategory | Title=Sick Leave
+17 |2026-06-08 23:22:50.0013 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.AddLeaveCategory |AUDIT | Action=AddLeaveCategory | Title=Sick Leave
+8 |2026-06-08 23:22:54.5823 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.AddLeaveCategory |AUDIT | Action=AddLeaveCategory | Title=Sick Leave
+18 |2026-06-08 23:22:55.8621 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.AddLeaveCategory |AUDIT | Action=AddLeaveCategory | Title=Sick Leave
+19 |2026-06-08 23:24:48.7431 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.AddLeaveCategory |AUDIT | Action=AddLeaveCategory | Title=Sick Leave
+9 |2026-06-08 23:24:50.3105 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.AddLeaveCategory |AUDIT | Action=AddLeaveCategory | Title=Sick Leave
+19 |2026-06-08 23:24:52.9736 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Calling leave category list on get method
+19 |2026-06-08 23:24:52.9776 |DEBUG |Data Layer |Data_Layer.LeaveCategoryDB.GetAllLeaveCategories |Retrieved 5 leave category(s).
+19 |2026-06-08 23:24:52.9776 |DEBUG |Service Layer |Service_Layer.LeaveCategoryService.GetAllCategories |AUDIT | Action=GetAllLeaveCategories | RecordCount=5
+19 |2026-06-08 23:24:52.9776 |DEBUG |LeaveManagementPortal |LeaveManagementPortal.Pages.Admin.LeaveCategoryListModel.OnGet |Leave category list page On Get method executed

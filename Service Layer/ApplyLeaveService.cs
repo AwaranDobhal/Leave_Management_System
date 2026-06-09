@@ -23,6 +23,14 @@ namespace Service_Layer
             {
                 return new OperationResult((int)OperationStatus.Failure, "Database connection not initialized.", application);
             }
+
+
+            //ApplyLeave existingByName = applyLeaveDb.GetLeaveByLeaveType(application.LeaveType);
+            //if (existingByName != null)
+            //{
+            //    return new OperationResult((int)OperationStatus.Failure, ServiceConstant.Messages.LeaveApplied_Duplicate_Message, application);
+            //}
+
             try
             {
                 applyLeaveDb.SubmitApplyLeave(application);

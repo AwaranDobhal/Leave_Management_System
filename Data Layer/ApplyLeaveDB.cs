@@ -110,5 +110,31 @@ namespace Data_Layer
 
             return Convert.ToBoolean(db.ExecuteScalar(cmd));
         }
+
+
+        //public ApplyLeave GetLeaveByLeaveType(string leaveType)
+        //{
+        //    string query = "SELECT * FROM ApplyLeave WHERE LeaveType = @LeaveType";
+
+        //    DbCommand cmd = db.GetSqlStringCommand(query);
+        //    db.AddInParameter(cmd, "@LeaveType", DbType.String, leaveType);
+
+        //    using (IDataReader reader = db.ExecuteReader(cmd))
+        //    {
+        //        if (reader.Read())
+        //        {
+        //            return new ApplyLeave
+        //            {
+        //                LeaveType = reader["LeaveType"].ToString(),
+        //                StartDate = Convert.ToDateTime(reader["StartDate"]),
+        //                EndDate = Convert.ToDateTime(reader["EndDate"]),
+        //            };
+
+        //        }
+        //    }
+        //    return null;
+        //}
+
+
     }
 }

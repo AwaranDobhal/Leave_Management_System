@@ -3,11 +3,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Service_Layer;
+using LeaveManagementPortal.CommonFunctionality;
 
 namespace LeaveManagementPortal.Pages.Employees
 {
     [Authorize]
-    public class AddDepartmentModel : PageModel
+    public class AddDepartmentModel : BaseModel
     {
         private readonly IDepartmentService departmentService;
 
@@ -39,15 +40,15 @@ namespace LeaveManagementPortal.Pages.Employees
             string userIp = HttpContext.Connection.RemoteIpAddress?.ToString();
             Department.IPAddress = string.IsNullOrWhiteSpace(userIp) ? "127.0.0.1" : userIp;
 
-            OperationResult result = departmentService.AddDepartment(Department);
+            OperationResult operationResult = departmentService.AddDepartment(Department);
 
-            if (result.Status == (int)OperationStatus.Success)
+            if (operationResult.Status == (int)OperationStatus.Success)
             {
-                TempData["success"] = result.Message;
+                Success(operationResult.Message);
                 return RedirectToPage("/Employees/DepartmentList");
             }
 
-            TempData["error"] = result.Message;
+            Error(operationResult.Message);
             return Page();
         }
     }
